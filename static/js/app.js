@@ -1,0 +1,59 @@
+/* UI behaviour: theme picker and popover menus. No user-facing strings here. */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var themeButtons = [].slice.call(document.querySelectorAll("[data-theme-btn]"));
+  var menus = [].slice.call(document.querySelectorAll("details[data-menu]"));
+
+  function hasSavedTheme() {
+    try { return !!window.localStorage.getItem("lm-theme"); } catch (e) { return false; }
+  }
+
+  function markActive() {
+    var current = root.getAttribute("data-theme");
+    themeButtons.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-theme-btn") === current));
+    });
+  }
+
+  function setTheme(name) {
+    root.setAttribute("data-theme", name);
+    try { window.localStorage.setItem("lm-theme", name); } catch (e) { /* ignore */ }
+    markActive();
+  }
+
+  themeButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () { setTheme(btn.getAttribute("data-theme-btn")); });
+  });
+
+  /* Follow the system dark/light setting until the user picks a theme. */
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onChange = function () {
+      if (hasSavedTheme()) { return; }
+      root.setAttribute("data-theme", mq.matches
+        ? root.getAttribute("data-default-dark") : root.getAttribute("data-default-light"));
+      markActive();
+    };
+    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
+  }
+
+  /* Only one menu open at a time; close on outside click and Escape. */
+  menus.forEach(function (menu) {
+    menu.addEventListener("toggle", function () {
+      if (!menu.open) { return; }
+      menus.forEach(function (other) { if (other !== menu) { other.open = false; } });
+    });
+  });
+  document.addEventListener("click", function (event) {
+    menus.forEach(function (menu) { if (menu.open && !menu.contains(event.target)) { menu.open = false; } });
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") { return; }
+    menus.forEach(function (menu) {
+      if (menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+    });
+  });
+
+  markActive();
+})();

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load i18n_tags %}
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <span class="badge">{% t 'home.badge' version=app_version %}</span>
+  <h1 id="hero-title">{% t 'home.title' %}</h1>
+  <p class="lead">{% t 'home.subtitle' %}</p>
+
+  <form class="form-grid" method="get" action="{% url 'core:home' %}" aria-describedby="engine-note">
+    <div class="field">
+      <label for="brand-name">{% t 'home.form.name.label' %}</label>
+      <input class="input" id="brand-name" name="name" type="text" dir="auto" maxlength="40" autocomplete="off" placeholder="{% t 'home.form.name.placeholder' %}">
+    </div>
+    <div class="field">
+      <label for="brand-slogan">{% t 'home.form.slogan.label' %}</label>
+      <input class="input" id="brand-slogan" name="slogan" type="text" dir="auto" maxlength="60" autocomplete="off" placeholder="{% t 'home.form.slogan.placeholder' %}">
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" type="submit" disabled>{% t 'home.form.generate' %}</button>
+      <p class="hint" id="engine-note" role="status">{% t 'home.form.soon' %}</p>
+    </div>
+  </form>
+</section>
+
+<section class="section" aria-labelledby="results-title">
+  <h2 class="sr-only" id="results-title">{% t 'home.empty.title' %}</h2>
+  <div class="state">
+    <svg class="art" viewBox="0 0 180 110" aria-hidden="true" focusable="false">
+      <rect class="tile" x="6" y="6" width="50" height="44" rx="10"/>
+      <rect class="tile-accent" x="65" y="6" width="50" height="44" rx="10"/>
+      <rect class="tile" x="124" y="6" width="50" height="44" rx="10"/>
+      <rect class="tile" x="6" y="60" width="50" height="44" rx="10"/>
+      <rect class="tile" x="65" y="60" width="50" height="44" rx="10"/>
+      <rect class="tile-accent" x="124" y="60" width="50" height="44" rx="10"/>
+    </svg>
+    <h3>{% t 'home.empty.title' %}</h3>
+    <p>{% t 'home.empty.text' %}</p>
+  </div>
+</section>
+
+<section class="features" aria-label="{% t 'app.tagline' %}">
+  <article class="card feature">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+    <h3>{% t 'home.feature.1.title' %}</h3>
+    <p>{% t 'home.feature.1.text' %}</p>
+  </article>
+  <article class="card feature">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+    <h3>{% t 'home.feature.2.title' %}</h3>
+    <p>{% t 'home.feature.2.text' %}</p>
+  </article>
+  <article class="card feature">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></div>
+    <h3>{% t 'home.feature.3.title' %}</h3>
+    <p>{% t 'home.feature.3.text' %}</p>
+  </article>
+</section>
+{% endblock %}

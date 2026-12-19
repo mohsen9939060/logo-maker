@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n_tags %}
+{% block title %}{% t 'error.404.title' %} · {% t 'app.name' %}{% endblock %}
+{% block content %}
+<section class="error-page" aria-labelledby="err-title">
+  <div class="code" aria-hidden="true">404</div>
+  <h1 id="err-title">{% t 'error.404.title' %}</h1>
+  <p>{% t 'error.404.text' %}</p>
+  <a class="btn btn-primary" href="{% url 'core:home' %}">{% t 'error.back' %}</a>
+</section>
+{% endblock %}

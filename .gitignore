@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local runtime data: database, logs, secret key, user uploads
+data/
+staticfiles/
+
+# Secrets (never commit keys or passwords; use GitHub Secrets for CI)
+.env
+.env.*
+*.pem
+*.key
+
+# Downloaded fonts (run scripts/fetch_fonts.py); keep the folder itself
+assets/fonts/*
+!assets/fonts/.gitkeep
+
+# Build artefacts and delivery archives
+dist/
+build/
+*.egg-info/
+*.zip
+*.AppImage
+*.deb
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

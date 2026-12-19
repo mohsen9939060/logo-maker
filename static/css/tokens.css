@@ -1,0 +1,131 @@
+/*
+ * Central color tokens. ALL colors of the app live in this file only.
+ * Every theme defines the same set of variables, each in hsl()/hsla().
+ * Contrast of the main pairs is verified by core/tests/test_themes.py.
+ * A swatch element can carry data-theme="x" to preview theme x locally.
+ */
+
+/* ---- Light 1: Porcelain (cool white, indigo accent) ---- */
+[data-theme="porcelain"] {
+  color-scheme: light;
+  --bg: hsl(214, 60%, 97%);
+  --bg-soft: hsl(220, 44%, 94%);
+  --surface: hsl(0, 0%, 100%);
+  --surface-2: hsl(220, 44%, 95%);
+  --line: hsl(222, 30%, 85%);
+  --text: hsl(230, 46%, 13%);
+  --dim: hsl(230, 18%, 34%);
+  --accent: hsl(243, 72%, 48%);
+  --accent-hover: hsl(243, 72%, 40%);
+  --on-accent: hsl(0, 0%, 100%);
+  --accent-soft: hsla(243, 72%, 48%, 0.12);
+  --ok: hsl(166, 84%, 24%);
+  --warn: hsl(32, 92%, 28%);
+  --bad: hsl(352, 74%, 40%);
+  --bad-soft: hsla(352, 74%, 40%, 0.1);
+  --brand-a: hsl(243, 78%, 56%);
+  --brand-b: hsl(292, 72%, 56%);
+  --glow-a: hsla(243, 90%, 70%, 0.22);
+  --glow-b: hsla(190, 90%, 60%, 0.16);
+  --shadow: 0 1px 2px hsla(230, 40%, 20%, 0.06), 0 10px 28px hsla(230, 40%, 20%, 0.08);
+}
+
+/* ---- Light 2: Sand (warm cream, terracotta accent) ---- */
+[data-theme="sand"] {
+  color-scheme: light;
+  --bg: hsl(38, 52%, 95%);
+  --bg-soft: hsl(34, 44%, 91%);
+  --surface: hsl(40, 70%, 99%);
+  --surface-2: hsl(36, 42%, 94%);
+  --line: hsl(34, 28%, 80%);
+  --text: hsl(24, 42%, 12%);
+  --dim: hsl(24, 20%, 30%);
+  --accent: hsl(16, 78%, 36%);
+  --accent-hover: hsl(16, 78%, 29%);
+  --on-accent: hsl(40, 70%, 99%);
+  --accent-soft: hsla(16, 78%, 36%, 0.12);
+  --ok: hsl(150, 70%, 22%);
+  --warn: hsl(30, 90%, 26%);
+  --bad: hsl(352, 70%, 38%);
+  --bad-soft: hsla(352, 70%, 38%, 0.1);
+  --brand-a: hsl(16, 84%, 50%);
+  --brand-b: hsl(42, 94%, 52%);
+  --glow-a: hsla(30, 95%, 65%, 0.26);
+  --glow-b: hsla(350, 85%, 70%, 0.14);
+  --shadow: 0 1px 2px hsla(24, 40%, 20%, 0.07), 0 10px 28px hsla(24, 40%, 20%, 0.09);
+}
+
+/* ---- Light 3: Mint (fresh green-teal) ---- */
+[data-theme="mint"] {
+  color-scheme: light;
+  --bg: hsl(160, 42%, 95%);
+  --bg-soft: hsl(166, 36%, 91%);
+  --surface: hsl(150, 40%, 99%);
+  --surface-2: hsl(160, 32%, 93%);
+  --line: hsl(160, 24%, 78%);
+  --text: hsl(170, 48%, 9%);
+  --dim: hsl(170, 22%, 26%);
+  --accent: hsl(168, 82%, 22%);
+  --accent-hover: hsl(168, 82%, 17%);
+  --on-accent: hsl(150, 40%, 99%);
+  --accent-soft: hsla(168, 82%, 22%, 0.12);
+  --ok: hsl(150, 80%, 20%);
+  --warn: hsl(32, 90%, 26%);
+  --bad: hsl(352, 72%, 38%);
+  --bad-soft: hsla(352, 72%, 38%, 0.1);
+  --brand-a: hsl(168, 76%, 38%);
+  --brand-b: hsl(94, 62%, 50%);
+  --glow-a: hsla(160, 80%, 55%, 0.24);
+  --glow-b: hsla(200, 85%, 65%, 0.14);
+  --shadow: 0 1px 2px hsla(170, 40%, 16%, 0.06), 0 10px 28px hsla(170, 40%, 16%, 0.08);
+}
+
+/* ---- Dark: Calm Slate (soft dark grey, easy on the eyes) ---- */
+[data-theme="slate"] {
+  color-scheme: dark;
+  --bg: hsl(220, 9%, 14%);
+  --bg-soft: hsl(220, 9%, 16%);
+  --surface: hsl(220, 9%, 19%);
+  --surface-2: hsl(220, 9%, 23%);
+  --line: hsl(220, 8%, 31%);
+  --text: hsl(220, 14%, 90%);
+  --dim: hsl(220, 10%, 71%);
+  --accent: hsl(204, 62%, 66%);
+  --accent-hover: hsl(204, 62%, 74%);
+  --on-accent: hsl(220, 20%, 10%);
+  --accent-soft: hsla(204, 62%, 66%, 0.16);
+  --ok: hsl(150, 44%, 62%);
+  --warn: hsl(40, 70%, 64%);
+  --bad: hsl(356, 78%, 72%);
+  --bad-soft: hsla(356, 78%, 72%, 0.14);
+  --brand-a: hsl(204, 62%, 58%);
+  --brand-b: hsl(260, 50%, 68%);
+  --glow-a: hsla(204, 60%, 60%, 0.10);
+  --glow-b: hsla(260, 40%, 60%, 0.07);
+  --shadow: 0 1px 2px hsla(0, 0%, 0%, 0.3), 0 10px 28px hsla(0, 0%, 0%, 0.28);
+}
+
+/* ---- Custom: Aurora (deep twilight violet with polar-green accent) ---- */
+[data-theme="aurora"] {
+  color-scheme: dark;
+  --bg: hsl(262, 40%, 10%);
+  --bg-soft: hsl(262, 38%, 13%);
+  --surface: hsl(262, 32%, 16%);
+  --surface-2: hsl(262, 28%, 20%);
+  --line: hsl(262, 24%, 29%);
+  --text: hsl(270, 40%, 95%);
+  --dim: hsl(265, 22%, 77%);
+  --accent: hsl(160, 82%, 58%);
+  --accent-hover: hsl(160, 82%, 68%);
+  --on-accent: hsl(262, 50%, 8%);
+  --accent-soft: hsla(160, 82%, 58%, 0.16);
+  --ok: hsl(150, 70%, 64%);
+  --warn: hsl(44, 92%, 66%);
+  --bad: hsl(350, 90%, 74%);
+  --bad-soft: hsla(350, 90%, 74%, 0.14);
+  --brand-a: hsl(160, 80%, 50%);
+  --brand-b: hsl(290, 80%, 66%);
+  --glow-a: hsla(160, 90%, 50%, 0.16);
+  --glow-b: hsla(290, 90%, 62%, 0.20);
+  --shadow: 0 1px 2px hsla(262, 60%, 3%, 0.4), 0 10px 30px hsla(262, 60%, 3%, 0.4);
+}
