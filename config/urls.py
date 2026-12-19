@@ -2,6 +2,7 @@
 from django.urls import include, path
 
 urlpatterns = [
+    path("", include("logos.urls")),
     path("", include("core.urls")),
 ]
 

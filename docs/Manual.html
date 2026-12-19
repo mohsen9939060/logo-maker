@@ -276,7 +276,7 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
     <button type="button" data-theme-btn="slate" aria-label="تم خاکستری آرام (تیره)" title="خاکستری آرام (تیره)"><span class="sw" data-theme="slate"></span></button>
     <button type="button" data-theme-btn="aurora" aria-label="تم شفق (دلخواه)" title="شفق (دلخواه)"><span class="sw" data-theme="aurora"></span></button>
   </div>
-  <div class="sfoot">نسخهٔ پروژه 0.1.0 · مستندات به‌روز با کد</div>
+  <div class="sfoot">نسخهٔ پروژه 0.2.0 · مستندات به‌روز با کد</div>
 </aside>
 
 <main id="main"><div class="page">
@@ -284,9 +284,9 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
   <h1>راهنمای لوگوساز</h1>
   <p>ساخت لوگوهای متنوع و باکیفیت از روی نام شما، کاملاً آفلاین و روی لپ‌تاپ خودتان. این صفحه نصب، اجرا، تست، تنظیمات و عیب‌یابی را در یک جا جمع کرده است.</p>
   <div class="badges">
-    <span class="badge">نسخهٔ 0.1.0 · مرحلهٔ ۱ از ۹</span>
+    <span class="badge">نسخهٔ 0.2.0 · مرحلهٔ ۲ از ۹</span>
     <span class="badge">Ubuntu (اولویت) و Windows 11</span>
-    <span class="badge">Django + SQLite</span>
+    <span class="badge">Django + HarfBuzz</span>
     <span class="badge">فارسی · سۆرانی · English</span>
     <span class="badge">۵ تم</span>
   </div>
@@ -294,32 +294,37 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
   <a class="cta" style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);margin-inline-start:10px" href="#start">شروع سریع</a>
 </div>
 
-<section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="شروع" data-k="جدید نسخه تغییرات 0.1.0 کارها todo">
+<section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="شروع" data-k="جدید نسخه تغییرات 0.2.0 کارها todo">
 <h2>🆕 چه چیزی در این نسخه جدید است</h2>
-<p class="lead">نسخهٔ <code>0.1.0</code> · مرحلهٔ ۱ (اسکلت پروژه) · تاریخ ۲۰۲۶-۱۲-۱۹ (۲۸ آذر ۱۴۰۵).</p>
+<p class="lead">نسخهٔ <code>0.2.0</code> · مرحلهٔ ۲ (موتور لوگو) · تاریخ ۲۰۲۶-۱۲-۱۹ (۲۸ آذر ۱۴۰۵). حالا برنامه واقعاً لوگو می‌سازد.</p>
 <h3>تغییرات</h3>
 <ul>
-  <li><b>اسکلت Django</b> با ساختار ماژولار؛ بدون ورود/ادمین/نشست (سشن) برای کمترین سطح حمله؛ دیتابیس SQLite آماده (از مرحلهٔ ۷ استفاده می‌شود).</li>
-  <li><b>سه زبان</b> فارسی، کوردی سۆرانی و English با فایل‌های ترجمهٔ جدا (<code>core/locales/*.json</code>)؛ جهت RTL/LTR خودکار عوض می‌شود و انتخاب شما در کوکی می‌ماند.</li>
-  <li><b>۵ تم</b> (۳ روشن، ۱ تیرهٔ آرام، ۱ تم دلخواه «شفق») با توکن‌های HSL در یک فایل مرکزی؛ نسبت کنتراست همهٔ تم‌ها با تست خودکار سنجیده می‌شود.</li>
-  <li><b>صفحهٔ اصلی</b> موبایل‌اول با حالت خالی، دکمه‌های حداقل ۴۴ پیکسل، فوکوس واضح و پشتیبانی صفحه‌خوان؛ صفحه‌های ۴۰۴ و ۵۰۰ ترجمه‌شده.</li>
-  <li><b>امنیت پایه:</b> سیاست محتوایی سخت‌گیرانه (CSP) بدون اسکریپت و استایل درون‌خطی، هدرهای امنیتی، کلید مخفی خودکار و خارج از ریپو، اجرای فقط روی <code>localhost</code>.</li>
-  <li><b>اسکریپت‌ها:</b> <code>scripts/run.sh</code> (Ubuntu)، <code>scripts/run.ps1</code> (Windows) و <code>scripts/fetch_fonts.py</code> (دانلود ۳۰ فونت آزاد).</li>
-  <li><b>تست خودکار:</b> ۳۹ تست واحد و جریان CI در GitHub Actions با گزارش.</li>
-  <li><b>مستندات:</b> <code>docs/PROJECT_STATE.md</code> (حافظهٔ پروژه برای چت‌های بعدی)، همین راهنما، <code>README.md</code> و <code>CHANGELOG.md</code>.</li>
+  <li><b>ساخت لوگو از نام و شعار:</b> با هر بار «ساخت لوگو» ۴۸ طرح متنوع نمایش داده می‌شود و با «نمایش لوگوهای بیشتر» تا ۲۱ دستهٔ دیگر (بیش از هزار طرح) می‌توانی ببینی.</li>
+  <li><b>۱۴ قالب چیدمان</b> (لوگوتایپ، قرص، نشان گرد، قاب، تک‌حرف کنار/بالای نام، خط عمودی و …) × ۳۰ فونت × ۲۸ پالت رنگی × وزن‌ها و حالت حروف.</li>
+  <li><b>شکل‌دهی دقیق فارسی و سورانی با HarfBuzz:</b> اتصال حروف درست است، حروف ویژهٔ سورانی (ڕ ڵ ۆ ێ ە) کامل نمایش داده می‌شوند و چیدمان‌ها برای راست‌به‌چپ آینه می‌شوند. متن ترکیبی فارسی+لاتین هم پشتیبانی می‌شود.</li>
+  <li><b>فیلتر خودکار پوشش حروف:</b> برای هر متن فقط فونت‌هایی استفاده می‌شوند که همهٔ حروف آن را دارند؛ اگر هیچ فونتی نداشته باشد، پیام روشن می‌بینی.</li>
+  <li><b>نام‌های بلند</b> (بیش از ۲۰ نویسه) خودکار در دو خط متوازن می‌شکنند تا ریز نشوند.</li>
+  <li><b>SVG برداری واقعی:</b> متن به مسیر (path) تبدیل می‌شود، پس خروجی روی هر دستگاهی بدون نصب فونت دیده می‌شود.</li>
+  <li><b>۲۸ پالت رنگی</b> با کنترل خودکار کنتراست (متن ≥ ۴٫۵، اشکال ≥ ۳).</li>
+  <li><b>حالت‌های خالی/بارگذاری/خطا:</b> صفحهٔ خالی، اسکلت بارگذاری، و پیام برای «فونت‌ها دانلود نشده» و «حرف پشتیبانی‌نشده».</li>
+  <li><b>تست:</b> ۱۱۳ تست (بیش از ۱۵۰۰ ترکیب رندر) و فونت‌های تستی کوچک داخل ریپو؛ اگر فونت‌ها را دانلود کرده باشی، تست یکپارچگی روی فونت‌های واقعی هم اجرا می‌شود.</li>
+  <li><b>وابستگی‌های جدید:</b> <code>uharfbuzz</code> و <code>fonttools</code> (در <code>requirements.txt</code>؛ اسکریپت اجرا خودش نصب می‌کند).</li>
 </ul>
-<div class="callout note"><span class="ic">i</span><div><p><b>هنوز چه چیزی کار نمی‌کند؟</b> ساخت لوگو. دکمهٔ «ساخت لوگو» عمداً غیرفعال است؛ موتور لوگو (متن ← مسیر، فونت‌ها، قالب‌ها و پالت‌ها) مرحلهٔ ۲ است. این نسخه فقط پوسته و زیرساخت را می‌سازد تا مراحل بعد روی پایهٔ تست‌شده بنشینند.</p></div></div>
+<div class="callout warn"><span class="ic">!</span><div><p><b>تغییر در CI:</b> فایل <code>.github/workflows/ci.yml</code> عوض شده (مرحلهٔ دانلود فونت اضافه شد). بعد از <code>git push</code> حتماً تب Actions را ببین.</p></div></div>
+<div class="callout note"><span class="ic">i</span><div><p><b>هنوز نیست:</b> خروجی گرفتن (PNG/SVG/PDF) مرحلهٔ ۶، نماد و قاب‌های تزئینی مرحلهٔ ۳، ویرایش رنگ/فونت و ترکیب دو طرح مرحلهٔ ۵. فعلاً می‌توانی طرح‌ها را ببینی و انتخاب کنی.</p></div></div>
 <h3>کارهایی که باید شما انجام دهید</h3>
-<div class="cl" data-cl="todo010">
-  <div class="cl-head"><b>چک‌لیست تست نسخهٔ 0.1.0</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset">پاک کردن</button></div>
-  <label class="chk"><input type="checkbox" data-id="t1"><span>ZIP را باز کردم و با <code>./scripts/run.sh</code> برنامه را اجرا کردم؛ صفحه در <code>http://127.0.0.1:8000</code> باز شد.</span></label>
-  <label class="chk"><input type="checkbox" data-id="t2"><span>زبان را بین سه زبان عوض کردم: متن و جهت صفحه عوض شد و بعد از رفرش همان ماند.</span></label>
-  <label class="chk"><input type="checkbox" data-id="t3"><span>هر ۵ تم را امتحان کردم و بعد از رفرش تم انتخابی ماند. تمی که خوشم نیامد را به Claude گفتم.</span></label>
-  <label class="chk"><input type="checkbox" data-id="t4"><span>در مرورگر با <kbd>F12</kbd> ← حالت موبایل (<kbd>Ctrl+Shift+M</kbd>) با عرض ۳۶۰: اسکرول افقی ندارد و دکمه‌ها به‌اندازهٔ کافی بزرگ‌اند.</span></label>
-  <label class="chk"><input type="checkbox" data-id="t5"><span>متن‌های کوردی سۆرانی را خواندم و غلط‌های املایی یا ترجمهٔ نامناسب را به Claude گفتم.</span></label>
-  <label class="chk"><input type="checkbox" data-id="t6"><span><code>./scripts/run.sh test</code> را اجرا کردم و پایان آن <code>OK</code> بود.</span></label>
-  <label class="chk"><input type="checkbox" data-id="t7"><span><code>./scripts/run.sh fonts</code> را اجرا کردم و پوشهٔ <code>assets/fonts</code> پر شد (حدود ۲۳ مگابایت).</span></label>
-  <label class="chk"><input type="checkbox" data-id="t8"><span>ریپوی خصوصی ساختم، <code>git push</code> زدم و در تب Actions جریان CI سبز شد.</span></label>
+<div class="cl" data-cl="todo020">
+  <div class="cl-head"><b>چک‌لیست تست نسخهٔ 0.2.0</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="u1"><span>نسخه را با <code>unzip -o</code> روی پروژه ریختم و <code>./scripts/run.sh fonts</code> را (اگر قبلاً نزده بودم) اجرا کردم.</span></label>
+  <label class="chk"><input type="checkbox" data-id="u2"><span><code>./scripts/run.sh test</code> پایان <code>OK</code> داد (۱۱۳ تست).</span></label>
+  <label class="chk"><input type="checkbox" data-id="u3"><span>نام لاتین + شعار را زدم: ۴۸ طرح آمد. طرح‌هایی که متنشان بریده/روی‌هم افتاده بود را (با برچسب قالب و فونت زیر کارت) به Claude گفتم.</span></label>
+  <label class="chk"><input type="checkbox" data-id="u4"><span>نام فارسی: حروف درست به هم وصل‌اند و چیدمان‌ها راست‌به‌چپ‌اند.</span></label>
+  <label class="chk"><input type="checkbox" data-id="u5"><span>نام سورانی با ڕ ڵ ۆ ێ ە: همهٔ حروف کامل دیده می‌شوند و جعبهٔ خالی نیست.</span></label>
+  <label class="chk"><input type="checkbox" data-id="u6"><span>نام ترکیبی مثل «کافه Star 24» و نام بلند (۳۰+ حرف) را امتحان کردم.</span></label>
+  <label class="chk"><input type="checkbox" data-id="u7"><span>سه بار «نمایش لوگوهای بیشتر» را زدم: طرح‌های تازه آمد. قالب‌هایی که دوست دارم/ندارم را به Claude گفتم.</span></label>
+  <label class="chk"><input type="checkbox" data-id="u8"><span>تم و زبان را وسط نتایج عوض کردم: رابط عوض شد و رنگ خود لوگوها ثابت ماند (درست است).</span></label>
+  <label class="chk"><input type="checkbox" data-id="u9"><span>حالت موبایل (عرض ۳۶۰): شبکه تک‌ستونه است و اسکرول افقی ندارد.</span></label>
+  <label class="chk"><input type="checkbox" data-id="u10"><span>بعد از <code>git push</code> جریان CI سبز شد.</span></label>
 </div>
 </section>
 
@@ -329,7 +334,7 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
 <h3>Ubuntu (bash)</h3>
 <ol class="steps">
   <li><b>ZIP را باز کن</b>
-    <div class="codewrap"><pre class="code" data-lang="bash"><code>unzip -o Logo-Maker-v0.1.0.zip   # -o: فایل‌های موجود را بدون پرسش جایگزین کن (برای نسخه‌های بعدی لازم است)
+    <div class="codewrap"><pre class="code" data-lang="bash"><code>unzip -o Logo-Maker-v0.2.0.zip   # -o: فایل‌های موجود را بدون پرسش جایگزین کن (برای نسخه‌های بعدی لازم است)
 cd logo-maker                    # وارد پوشهٔ پروژه شو</code></pre></div>
   </li>
   <li><b>اجرا کن</b>
@@ -341,7 +346,7 @@ cd logo-maker                    # وارد پوشهٔ پروژه شو</code></p
 <h3>Windows 11 (PowerShell)</h3>
 <ol class="steps">
   <li><b>ZIP را باز کن</b>
-    <div class="codewrap"><pre class="code" data-lang="powershell"><code>Expand-Archive -Force .\Logo-Maker-v0.1.0.zip -DestinationPath .   # -Force: جایگزینی فایل‌های موجود
+    <div class="codewrap"><pre class="code" data-lang="powershell"><code>Expand-Archive -Force .\Logo-Maker-v0.2.0.zip -DestinationPath .   # -Force: جایگزینی فایل‌های موجود
 cd logo-maker</code></pre></div>
   </li>
   <li><b>اجرا کن</b>
@@ -356,14 +361,14 @@ cd logo-maker</code></pre></div>
 <p class="lead">برنامه یک وب‌اپ محلی است: Django روی لپ‌تاپ شما اجرا می‌شود و مرورگر فقط نمایشگر است. هیچ داده‌ای به بیرون ارسال نمی‌شود و هوش مصنوعی یا API خارجی ندارد.</p>
 <div class="flow">
   <div class="box"><b>مرورگر</b>رابط ۳زبانه، ۵ تم، ریسپانسیو</div><div class="arr">←</div>
-  <div class="box"><b>Django (core)</b>صفحه‌ها، زبان، امنیت</div><div class="arr">←</div>
-  <div class="box"><b>موتور لوگو</b>مرحلهٔ ۲: متن ← مسیر (path)، قالب‌ها</div><div class="arr">←</div>
+  <div class="box"><b>Django</b>صفحه‌ها، زبان، امنیت</div><div class="arr">←</div>
+  <div class="box"><b>موتور لوگو (logos)</b>متن ← مسیر (path)، قالب‌ها، پالت‌ها</div><div class="arr">←</div>
   <div class="box"><b>خروجی‌ها</b>مرحلهٔ ۶: PNG، SVG، PDF، ICO</div>
 </div>
 <div class="tw"><table>
 <tr><th>بخش</th><th>وضعیت در 0.1.0</th></tr>
 <tr><td>پوسته، زبان، تم، امنیت، تست، CI</td><td><span class="tag ok">آماده</span></td></tr>
-<tr><td>موتور لوگو و فونت‌ها</td><td><span class="tag warn">مرحلهٔ ۲</span></td></tr>
+<tr><td>موتور لوگو، فونت‌ها، قالب‌ها، پالت‌ها</td><td><span class="tag ok">آماده (0.2.0)</span></td></tr>
 <tr><td>نماد، قاب، ترکیب</td><td><span class="tag warn">مرحلهٔ ۳</span></td></tr>
 <tr><td>مدیریت فونت دلخواه شما</td><td><span class="tag warn">مرحلهٔ ۴</span></td></tr>
 <tr><td>ذخیره، Backup/Restore</td><td><span class="tag warn">مرحلهٔ ۷</span></td></tr>
@@ -408,14 +413,14 @@ powershell -ExecutionPolicy Bypass -File .\scripts\run.ps1 test   # اجرای �
 
 <section id="fonts" data-title="دانلود فونت‌ها" data-group="نصب و اجرا" data-k="font فونت download fetch ofl سورانی">
 <h2>دانلود فونت‌ها</h2>
-<p class="lead">فونت‌های لوگو داخل ZIP نیستند تا حجم و ریپو سبک بماند. یک بار با اسکریپت زیر دانلود می‌شوند و بعد کاملاً آفلاین کار می‌کنند. موتور لوگو از مرحلهٔ ۲ از آن‌ها استفاده می‌کند.</p>
+<p class="lead">فونت‌های لوگو داخل ZIP نیستند تا حجم و ریپو سبک بماند. یک بار با اسکریپت زیر دانلود می‌شوند و بعد کاملاً آفلاین کار می‌کنند. موتور لوگو از همین پوشه می‌خواند (<code>assets/fonts</code>؛ با متغیر <code>LOGO_MAKER_FONT_DIRS</code> می‌شود پوشهٔ دیگری داد). اگر فونتی دانلود نشده باشد، صفحه پیام «فونت‌ها پیدا نشد» نشان می‌دهد.</p>
 <div class="codewrap"><pre class="code" data-lang="bash"><code>./scripts/run.sh fonts                 # دانلود هر ۳۰ خانوادهٔ فونت (حدود ۲۳ مگابایت)
 python3 scripts/fetch_fonts.py --list  # فقط فهرست خانواده‌ها را نشان بده
 python3 scripts/fetch_fonts.py --only vazirmatn lalezar   # فقط این دو را بگیر</code></pre></div>
 <h3>روش کار</h3>
 <p>اسکریپت با <code>git sparse-checkout</code> فقط پوشهٔ فونت‌های لازم را از مخزن رسمی Google Fonts می‌گیرد (بدون API و بدون محدودیت نرخ) و در <code>assets/fonts/&lt;نام&gt;/</code> می‌گذارد، همراه فایل مجوز (OFL). اجرای دوباره بی‌خطر است.</p>
 <h3>پوشش حروف فارسی و سورانی</h3>
-<p>حروف ویژهٔ سورانی (ڕ ڵ ۆ ێ ە) در همهٔ فونت‌ها نیست. برنامه در مرحلهٔ ۲ برای هر متن فقط فونت‌هایی را نشان می‌دهد که همهٔ حروف آن متن را دارند. نتیجهٔ بررسی من روی فایل اصلی هر خانواده:</p>
+<p>حروف ویژهٔ سورانی (ڕ ڵ ۆ ێ ە) در همهٔ فونت‌ها نیست. برنامه برای هر متن فقط فونت‌هایی را نشان می‌دهد که همهٔ حروف آن متن را دارند. نتیجهٔ بررسی من روی فایل اصلی هر خانواده:</p>
 <div class="tw"><table>
 <tr><th>گروه</th><th>فونت‌ها</th></tr>
 <tr><td><span class="tag ok">فارسی و سورانی</span></td><td>Vazirmatn، Noto Naskh Arabic، Noto Kufi Arabic، Noto Sans Arabic، Noto Nastaliq Urdu، Amiri، Scheherazade New، Lateef، Harmattan، Aref Ruqaa، Kufam، Reem Kufi، Mada، IBM Plex Sans Arabic، Rubik (برخی فقط در بعضی وزن‌ها)</td></tr>
@@ -423,7 +428,7 @@ python3 scripts/fetch_fonts.py --only vazirmatn lalezar   # فقط این دو �
 <tr><td><span class="tag bad">فقط لاتین</span></td><td>Poppins، Montserrat، Playfair Display، Oswald، Bebas Neue</td></tr>
 </table></div>
 <h3>فونت دلخواه خودتان</h3>
-<p>رابط افزودن/حذف فونت مرحلهٔ ۴ است. تا آن موقع می‌توانید فایل <code>.ttf</code> یا <code>.otf</code> را در <code>assets/fonts/&lt;نام&gt;/</code> بگذارید، ولی هنوز در برنامه خوانده نمی‌شود.</p>
+<p>رابط افزودن/حذف فونت مرحلهٔ ۴ است. ولی از همین حالا هر فایل <code>.ttf</code> یا <code>.otf</code> که در <code>assets/fonts/&lt;نام-خانواده&gt;/</code> بگذاری، بعد از راه‌اندازی دوبارهٔ برنامه خودکار خوانده می‌شود (فونت ایتالیک نادیده گرفته می‌شود).</p>
 <div class="callout warn"><span class="ic">!</span><div><p><b>مجوز:</b> فونت‌های فهرست بالا آزادند (OFL/Apache) و استفادهٔ تجاری در لوگو مجاز است. مجوز هر فونتی که خودتان اضافه می‌کنید مسئولیت خودتان است.</p></div></div>
 </section>
 
@@ -463,6 +468,58 @@ git push</code></pre></div>
 <div class="callout note"><span class="ic">i</span><div><p>هر نسخه‌ای که پوشهٔ <code>.github/workflows</code> را عوض کند، در پیام تحویل هشدار صریح می‌گیری. ساخت بستهٔ نصبی لینوکس با Actions مرحلهٔ ۹ است.</p></div></div>
 </section>
 
+<section id="engine" data-title="ساخت لوگو (موتور لوگو)" data-group="استفاده" data-k="engine logo generate layout palette موتور لوگو ساخت قالب پالت">
+<h2>ساخت لوگو (موتور لوگو)</h2>
+<p class="lead">نام برند (تا ۴۰ نویسه) و شعار اختیاری (تا ۶۰ نویسه) را وارد کن و «ساخت لوگو» را بزن. ورودی فقط متن است؛ نه عکس و نه هوش مصنوعی. همه‌چیز آفلاین و با قالب‌ها و قوانین طراحی ساخته می‌شود.</p>
+<h3>چه چیزی نمایش داده می‌شود؟</h3>
+<ul>
+  <li>هر کارت یک طرح است؛ زیرش نام <b>قالب</b> (به زبان رابط) و نام <b>فونت</b> دیده می‌شود. برای گزارش یک مشکل همین دو را به Claude بگو.</li>
+  <li>نتیجه برای یک ورودی ثابت است: با همان نام و شعار، دستهٔ اول همیشه همان طرح‌هاست. «نمایش لوگوهای بیشتر» دستهٔ بعدی (حداکثر ۲۱ دسته) را می‌سازد.</li>
+  <li>در هر دسته تنوع تضمین می‌شود: قالب‌ها، فونت‌ها و پالت‌ها چرخشی استفاده می‌شوند و ترکیب تکراری قالب+فونت تا حد ممکن نمی‌آید.</li>
+  <li>رنگ پس‌زمینهٔ هر کارت جزو خود طرح است (ساده یا گرادیان) و با تم برنامه عوض نمی‌شود. خروجی «بدون پس‌زمینه» در مرحلهٔ ۶ می‌آید.</li>
+</ul>
+<h3>۱۴ قالب چیدمان</h3>
+<div class="tw"><table>
+<tr><th>کلید</th><th>نام (فارسی)</th><th>توضیح</th></tr>
+<tr><td><code>wordmark</code></td><td>لوگوتایپ</td><td>نام با شعار کوچک زیرش</td></tr>
+<tr><td><code>stacked</code></td><td>نام و شعار با خط</td><td>نام، خط باریک رنگی، شعار</td></tr>
+<tr><td><code>rules</code></td><td>خط‌های دوطرف</td><td>دو خط رنگی دو طرف نام</td></tr>
+<tr><td><code>dot_accent</code></td><td>نقطهٔ پایانی</td><td>نقطهٔ رنگی در انتهای نام (فقط نام تک‌خطی)</td></tr>
+<tr><td><code>two_line</code></td><td>دو خطی</td><td>دو کلمه هم‌عرض، با وزن متفاوت (حداقل دو کلمه)</td></tr>
+<tr><td><code>pill</code></td><td>قرص (کپسول)</td><td>نام درون کپسول پر یا خطی</td></tr>
+<tr><td><code>badge_circle</code></td><td>نشان گرد</td><td>نام درون نشان دایره‌ای با حلقهٔ داخلی</td></tr>
+<tr><td><code>frame</code></td><td>قاب</td><td>قاب ساده یا دوتایی</td></tr>
+<tr><td><code>banner</code></td><td>برچسب مورب</td><td>نوار مورب پر با خط رنگی زیرش</td></tr>
+<tr><td><code>corners</code></td><td>گوشه‌نما</td><td>چهار گوشهٔ رنگی دور نام</td></tr>
+<tr><td><code>underline</code></td><td>زیرخط</td><td>نوار گرد زیر نام (کامل یا کوتاه در سمت شروع خوانش)</td></tr>
+<tr><td><code>monogram_left</code></td><td>تک‌حرف کنار نام</td><td>حرف اول در دایره/چهارگوش/شش‌ضلعی/برگ کنار نام؛ برای راست‌به‌چپ آینه می‌شود</td></tr>
+<tr><td><code>monogram_top</code></td><td>تک‌حرف بالای نام</td><td>همان تک‌حرف بالای نام</td></tr>
+<tr><td><code>split_bar</code></td><td>خط عمودی</td><td>نوار عمودی در سمت شروع خوانش و نام کنارش</td></tr>
+</table></div>
+<h3>قواعد دقیق (لبه‌ها)</h3>
+<div class="tw"><table>
+<tr><th>موقعیت</th><th>رفتار</th></tr>
+<tr><td>متن فارسی/سورانی</td><td>بدون تغییر حالت حروف و بدون فاصلهٔ بین حروف (فاصله‌گذاری اتصال حروف را خراب می‌کند). فقط لاتین «بزرگ/کوچک» و فاصلهٔ حروف می‌گیرد.</td></tr>
+<tr><td>حروف سورانی ڕ ڵ ۆ ێ ە</td><td>فقط ۱۴ فونت همهٔ آن‌ها را دارند و فقط همان‌ها پیشنهاد می‌شوند.</td></tr>
+<tr><td>کیبورد عربی (ي، ك)</td><td>خودکار به «ی» و «ک» فارسی تبدیل می‌شود.</td></tr>
+<tr><td>نیم‌فاصله (ZWNJ)</td><td>حفظ می‌شود و در بررسی پوشش فونت لازم نیست.</td></tr>
+<tr><td>متن ترکیبی «کافه Star 24»</td><td>جهت اصلی از اولین حرف قوی تعیین می‌شود؛ قطعه‌های فارسی و لاتین جداگانه شکل می‌گیرند و به ترتیب بصری درست چیده می‌شوند. فونت باید هر دو خط را داشته باشد (فونت‌های کمتری مجازند). بیدی (bidi) ساده است: برای متن‌های بسیار پیچیده با چند بار تغییر جهت ممکن است ترتیب دلخواه نباشد.</td></tr>
+<tr><td>نام بلند (بیش از ۲۰ نویسه و حداقل دو کلمه)</td><td>در دو خط متوازن می‌شکند و در همهٔ قالب‌ها کار می‌کند. نام بلند تک‌کلمه‌ای (مثلاً ۳۸ حرف بدون فاصله) شکسته نمی‌شود و ریز می‌شود.</td></tr>
+<tr><td>حرف یا نمادی که هیچ فونتی ندارد (ایموجی، چینی، …)</td><td>پیام «فونتی برای این حروف نیست» با فهرست حروف مشکل‌دار؛ طرحی ساخته نمی‌شود تا جعبهٔ خالی نبینی.</td></tr>
+<tr><td>فونت‌ها دانلود نشده‌اند</td><td>پیام «فونت‌ها پیدا نشد» با دستور دانلود.</td></tr>
+<tr><td>شعار با حرفی که فونت ندارد</td><td>شعار بی‌صدا کنار گذاشته می‌شود و لوگو بدون شعار ساخته می‌شود.</td></tr>
+<tr><td>فونت‌های «نمایشی» (مثل Lalezar، Rakkas، Aref Ruqaa)</td><td>برای شعار استفاده نمی‌شوند؛ شعار با یک فونت خوانا (مثل Vazirmatn) نوشته می‌شود تا ریز نخواند.</td></tr>
+</table></div>
+<h3>یک طرح چگونه ساخته می‌شود؟</h3>
+<ol>
+  <li>متن پاک‌سازی می‌شود (NFC، حذف نویسه‌های کنترلی، یکی‌کردن فاصله‌ها).</li>
+  <li>فونت‌های سازگار با حروف انتخاب می‌شوند (کاتالوگ فونت در حافظه، حدود ۰٫۳ ثانیه برای ۶۷ فایل).</li>
+  <li>HarfBuzz متن را شکل می‌دهد (اتصال حروف، kern) و حروف به مسیر SVG تبدیل می‌شوند.</li>
+  <li>قالب مسیرها را کنار هم می‌چیند، پالت رنگ می‌دهد و در بوم ۸۰۰×۶۰۰ جا می‌دهد.</li>
+</ol>
+<div class="callout note"><span class="ic">i</span><div><p><b>برای توسعه:</b> هر کارت یک تصویر از آدرس <code>/logo.svg?name=…&amp;layout=…&amp;font=…</code> است. این آدرس فقط ورودی‌های معتبر را می‌پذیرد (قالب/فونت/پالت از فهرست؛ مسیر فایل دلخواه رد می‌شود) و در غیر این صورت خطای ۴۰۰ با علت می‌دهد. SVG هیچ متن زنده، اسکریپت یا لینک بیرونی ندارد.</p></div></div>
+</section>
+
 <section id="settings" data-title="تنظیمات برنامه: زبان، تم، متغیرها" data-group="استفاده" data-k="language theme settings env variable زبان تم تنظیمات">
 <h2>تنظیمات برنامه</h2>
 <h3>تعویض زبان</h3>
@@ -489,6 +546,7 @@ git push</code></pre></div>
 <tr><td><code>LOGO_MAKER_DEBUG=1</code></td><td>حالت دیباگ Django. فقط هنگام توسعه؛ به‌طور پیش‌فرض خاموش</td></tr>
 <tr><td><code>LOGO_MAKER_DATA_DIR</code></td><td>محل داده‌ها (دیتابیس، لاگ، کلید). پیش‌فرض <code>./data</code></td></tr>
 <tr><td><code>LOGO_MAKER_SECRET_KEY</code></td><td>کلید مخفی Django. اگر نباشد، یک کلید تصادفی در <code>data/secret_key.txt</code> ساخته می‌شود</td></tr>
+<tr><td><code>LOGO_MAKER_FONT_DIRS</code></td><td>پوشه(های) فونت لوگو؛ جداکننده <code>:</code> در Ubuntu و <code>;</code> در Windows. پیش‌فرض <code>./assets/fonts</code></td></tr>
 <tr><td><code>LOGO_MAKER_ALLOWED_HOSTS</code></td><td>میزبان‌های اضافه، جداشده با کاما (پیش‌فرض فقط localhost)</td></tr>
 </table></div>
 <div class="codewrap"><pre class="code" data-lang="bash"><code>PORT=8100 LOGO_MAKER_DEBUG=1 ./scripts/run.sh   # اجرا روی پورت ۸۱۰۰ با دیباگ (فقط برای همین اجرا)</code></pre></div>
@@ -500,26 +558,26 @@ git push</code></pre></div>
 <h2>ساختار پروژه و شخصی‌سازی</h2>
 <div class="codewrap"><pre class="code tree" data-lang="tree"><code>logo-maker/
 ├─ manage.py                      ورودی دستورهای Django
-├─ requirements.txt               وابستگی‌ها (Django، whitenoise)
-├─ config/
-│  ├─ settings.py                 تنظیمات (کلید مخفی، لاگ، استاتیک)
-│  ├─ urls.py  wsgi.py  asgi.py   مسیرها و نقطه‌های ورود
-│  └─ version.py                  تنها منبع شمارهٔ نسخه (SemVer)
-├─ core/
-│  ├─ i18n.py                     موتور ترجمهٔ JSON و تشخیص زبان
-│  ├─ themes.py                   فهرست ۵ تم
-│  ├─ views.py  urls.py           صفحه‌ها، تعویض زبان، سلامت، خطاها
-│  ├─ context_processors.py       داده‌های مشترک قالب‌ها
+├─ requirements.txt               Django، whitenoise، uharfbuzz، fonttools
+├─ config/                        settings.py  urls.py  version.py (تنها منبع نسخه)
+├─ core/                          پوستهٔ برنامه
+│  ├─ i18n.py  themes.py          ترجمهٔ JSON و فهرست ۵ تم
+│  ├─ views.py  urls.py           تعویض زبان، سلامت، صفحه‌های خطا
 │  ├─ middleware/                 language.py و security.py (CSP)
-│  ├─ templatetags/i18n_tags.py   تگ {% t "کلید" %}
-│  ├─ locales/                    fa.json  ckb.json  en.json
-│  └─ tests/                      ۳۹ تست واحد
-├─ templates/                     base، partials، صفحه‌ها، 404 و 500
-├─ static/
-│  ├─ css/                        tokens.css (فقط رنگ‌ها)، base.css، components.css
-│  ├─ js/                         theme-init.js، app.js
-│  ├─ ui/fonts/vazirmatn.woff2    فونت رابط برنامه
-│  └─ img/favicon.svg
+│  ├─ locales/                    fa.json  ckb.json  en.json (۶۰ کلید)
+│  └─ tests/                      تست‌های پوسته (۴۰ تست)
+├─ logos/                         موتور لوگو
+│  ├─ text.py                     پاک‌سازی متن، جهت، شکستن نام بلند
+│  ├─ fonts.py                    کاتالوگ فونت، پوشش حروف، انتخاب فونت
+│  ├─ shaping.py                  HarfBuzz: متن ← مسیر SVG (چندخطی)
+│  ├─ palettes.py                 ۲۸ پالت HSL و کنترل کنتراست
+│  ├─ svg.py                      صحنهٔ SVG و جاگذاری در بوم
+│  ├─ layouts/                    context.py، basic.py، shapes.py، lockups.py (۱۴ قالب)
+│  ├─ generator.py                مشخصات (spec)، رندر، تولید دستهٔ متنوع
+│  ├─ views.py  urls.py           صفحهٔ اصلی و /logo.svg
+│  └─ tests/                      ۷۳ تست + فونت‌های تستی کوچک (fixtures)
+├─ templates/                     base، partials، logos/home.html، 404 و 500
+├─ static/                        css (tokens.css فقط رنگ‌ها)، js، ui/fonts، img
 ├─ assets/fonts/                  فونت‌های لوگو (با اسکریپت دانلود می‌شوند)
 ├─ scripts/                       run.sh  run.ps1  fetch_fonts.py
 ├─ docs/                          PROJECT_STATE.md  Manual.html
@@ -557,6 +615,12 @@ git push</code></pre></div>
 <tr><td><code>git push</code>: <code>rejected … fetch first</code></td><td>ریپوی ریموت خالی نبوده (مثلاً README ساخته شده). ساده‌ترین راه: ریپوی خالی تازه بساز. یا: <code>git pull --rebase origin main</code> و دوباره push.</td></tr>
 <tr><td>لاگ: <code>Missing translation key</code></td><td>کلیدی در قالب هست که در JSON نیست. تست‌ها معمولاً این را قبل از تحویل می‌گیرند؛ اگر دیدی، نام کلید را گزارش بده.</td></tr>
 <tr><td>حروف فارسی در ترمینال جدا یا وارونه دیده می‌شوند</td><td>محدودیت ترمینال در نمایش متن راست‌به‌چپ است، نه خطای برنامه. در مرورگر درست دیده می‌شوند.</td></tr>
+<tr><td>پیام «فونت‌ها پیدا نشد» در صفحهٔ اصلی</td><td>پوشهٔ <code>assets/fonts</code> خالی است. <code>./scripts/run.sh fonts</code> را یک بار اجرا کن و صفحه را دوباره باز کن. اگر پوشه را جای دیگری گذاشتی <code>LOGO_MAKER_FONT_DIRS</code> را تنظیم کن.</td></tr>
+<tr><td>پیام «فونتی برای این حروف نیست»</td><td>حرف‌هایی که فهرست شده در هیچ فونتی نیست (ایموجی، چینی، …) یا فقط در فونتی هست که نصب نشده. آن حرف‌ها را بردار. برای سورانی فقط ۱۴ فونت مجازند؛ فونت دلخواه با آن حروف را در <code>assets/fonts/&lt;نام&gt;/</code> بگذار.</td></tr>
+<tr><td>تصویر لوگو در کارت خالی/شکسته است</td><td>آدرس تصویر را در تب جدید باز کن (راست‌کلیک ← Open image in new tab)؛ اگر خطای ۴۰۰ با متن علت دیدی، آن متن را به Claude بده. اگر خطای ۵۰۰ بود، <code>data/logs/app.log</code> را ببین.</td></tr>
+<tr><td>نصب <code>uharfbuzz</code> یا <code>fonttools</code> با pip شکست می‌خورد</td><td>برای نسخهٔ پایتون شما بستهٔ آمادهٔ (wheel) وجود ندارد. از Python 3.12 یا 3.13 استفاده کن (<code>python3 --version</code>). پیش از آن <code>.venv/bin/pip install --upgrade pip</code> را امتحان کن و <code>rm -rf .venv</code> برای ساخت دوبارهٔ محیط.</td></tr>
+<tr><td>اولین بارگذاری بعد از اجرا کمی کندتر است</td><td>طبیعی است: اولین درخواست فونت‌ها را اسکن می‌کند (حدود ۰٫۳ ثانیه). بعد از آن کش می‌شود. اگر فونت اضافه/حذف کردی، برنامه را دوباره راه‌اندازی کن.</td></tr>
+<tr><td>یک طرح متن بریده، روی‌هم‌افتاده یا نازیبا دارد</td><td>باگ طراحی است، نه خطای نصب. برچسب زیر کارت (قالب و فونت) و نام/شعاری که زدی را به Claude بده تا قاعدهٔ قالب اصلاح شود.</td></tr>
 <tr><td><code>unable to open database file</code> یا <code>PermissionError</code> روی <code>data/</code></td><td>مالکیت یا اجازهٔ پوشه. <code>ls -ld data</code> را ببین؛ یا با <code>LOGO_MAKER_DATA_DIR</code> مسیر قابل‌نوشتن دیگری بده.</td></tr>
 </table></div>
 </section>
@@ -567,7 +631,8 @@ git push</code></pre></div>
 <div class="codewrap"><pre class="code" data-lang="bash"><code>python3 --version; git --version        # نسخهٔ ابزارها
 ./scripts/run.sh check                  # بررسی سلامت تنظیمات Django
 curl -s http://127.0.0.1:8000/healthz/  # باید {"status": "ok", ...} بدهد (برنامه باید در حال اجرا باشد)
-tail -n 60 data/logs/app.log            # ۶۰ خط آخر لاگ خطا</code></pre></div>
+tail -n 60 data/logs/app.log            # ۶۰ خط آخر لاگ خطا
+curl -sg "http://127.0.0.1:8000/logo.svg?name=Test&layout=wordmark&font=vazirmatn/Vazirmatn[wght].ttf&weight=700&palette=zagros&seed=1" | head -c 160   # یک لوگو؛ باید با &lt;svg شروع شود (-g: براکت‌ها را glob نکن)</code></pre></div>
 <div class="codewrap"><pre class="code" data-lang="powershell"><code>python --version; git --version
 .\.venv\Scripts\python.exe manage.py check
 Invoke-RestMethod http://127.0.0.1:8000/healthz/        # بررسی سلامت
@@ -581,6 +646,7 @@ Get-Content data\logs\app.log -Tail 60                  # ۶۰ خط آخر لا�
   <li><b>فقط محلی:</b> سرور روی <code>127.0.0.1</code> گوش می‌دهد. اجرا روی <code>0.0.0.0</code> یا باز کردن پورت روی شبکه توصیه نمی‌شود؛ این برنامه برای استفادهٔ تک‌کاربره روی همان دستگاه ساخته شده و ورود/رمز ندارد.</li>
   <li><b>بدون نشست و ادمین:</b> نه کوکی نشست دارد و نه پنل ادمین؛ سطح حمله حداقل است. تنها کوکی‌ها: <code>lm_lang</code> (زبان) و کوکی CSRF.</li>
   <li><b>CSP سخت‌گیرانه:</b> فقط اسکریپت و استایل از خود برنامه اجرا می‌شوند؛ هیچ <code>&lt;script&gt;</code> یا <code>style=</code> درون‌خطی مجاز نیست. اگر مراحل بعد به شل‌کردن بخشی از آن نیاز داشتند، همان‌جا با دلیل اعلام می‌شود.</li>
+  <li><b>آدرس <code>/logo.svg</code>:</b> فونت را فقط با کلید کاتالوگ می‌پذیرد (مسیر دلخواه و <code>../</code> رد می‌شود)، همهٔ پارامترها اعتبارسنجی می‌شوند، نام درون SVG escape می‌شود و خروجی هیچ اسکریپت/لینک بیرونی ندارد.</li>
   <li><b>اسرار:</b> هیچ کلید یا رمزی در ریپو نیست. کلید Django در <code>data/secret_key.txt</code> (خارج از گیت). برای CI در آینده فقط GitHub Secrets.</li>
   <li><b>هشدارهای <code>check --deploy</code>:</b> سه هشدار دربارهٔ HTTPS (HSTS، SSL redirect، کوکی امن) برای اجرای محلی روی HTTP بی‌اثرند؛ عمداً خاموش نشده‌اند.</li>
   <li><b>مجوز فونت و نشان تجاری:</b> فونت‌های بسته‌بندی‌شده آزادند، ولی مسئولیت فونت‌های اضافه‌شده و شباهت لوگوی ساخته‌شده به برندهای ثبت‌شده با شماست.</li>
@@ -592,8 +658,8 @@ Get-Content data\logs\app.log -Tail 60                  # ۶۰ خط آخر لا�
 <div class="tw"><table>
 <tr><th>#</th><th>مرحله</th><th>وضعیت</th></tr>
 <tr><td>۱</td><td>اسکلت، i18n، ۵ تم، تست و CI، مستندات</td><td><span class="tag ok">✅ انجام شد (0.1.0)</span></td></tr>
-<tr><td>۲</td><td>موتور لوگو: متن ← مسیر، فونت‌ها، قالب‌ها، پالت‌ها، شبکهٔ گزینه‌ها</td><td><span class="tag warn">⏳ بعدی</span></td></tr>
-<tr><td>۳</td><td>نمادها (Lucide)، شکل‌های هندسی، قاب‌ها، ترکیب نماد و متن</td><td><span class="tag">⏳</span></td></tr>
+<tr><td>۲</td><td>موتور لوگو: متن ← مسیر، فونت‌ها، قالب‌ها، پالت‌ها، شبکهٔ گزینه‌ها</td><td><span class="tag ok">✅ انجام شد (0.2.0)</span></td></tr>
+<tr><td>۳</td><td>نمادها (Lucide)، شکل‌های هندسی، قاب‌ها، ترکیب نماد و متن</td><td><span class="tag warn">⏳ بعدی</span></td></tr>
 <tr><td>۴</td><td>مدیریت فونت: افزودن/حذف فونت خودتان</td><td><span class="tag">⏳</span></td></tr>
 <tr><td>۵</td><td>ویرایش و ترکیب، علاقه‌مندی‌ها، «مشابه این بساز»</td><td><span class="tag">⏳</span></td></tr>
 <tr><td>۶</td><td>خروجی‌ها: PNG شفاف/با پس‌زمینه، SVG، PDF، ICO، اندازه‌های شبکه‌های اجتماعی، ZIP</td><td><span class="tag">⏳</span></td></tr>
@@ -605,7 +671,9 @@ Get-Content data\logs\app.log -Tail 60                  # ۶۰ خط آخر لا�
 <ul>
   <li><b>ورودی فقط متن</b> (عکس حذف شد) و <b>بدون هوش مصنوعی/API</b>؛ پس هیچ مدل یا کلید و هزینه‌ای نیست.</li>
   <li><b>ترجمهٔ JSON سفارشی</b> به‌جای gettext: بدون نیاز به <code>msgfmt</code>، افزودن زبان با یک فایل، و تست هم‌خوانی کلیدها.</li>
-  <li><b>متن ← مسیر (path)</b> در مرحلهٔ ۲ با <code>fontTools</code> و <code>uharfbuzz</code>: اتصال حروف فارسی/سورانی دقیق و SVG بدون نیاز به نصب فونت.</li>
+  <li><b>متن ← مسیر (path)</b> با <code>uharfbuzz</code> و <code>fontTools</code>: اتصال حروف فارسی/سورانی دقیق و SVG بدون نیاز به نصب فونت (انجام شد).</li>
+  <li><b>کارت‌ها تصویر <code>&lt;img&gt;</code> از <code>/logo.svg</code> هستند</b> (نه SVG درون‌خطی): شناسهٔ گرادیان‌ها تداخل نمی‌کند، صفحه سبک می‌ماند و مرحلهٔ ۶ از همین آدرس برای دانلود استفاده می‌کند.</li>
+  <li><b>مشخصات طرح (spec) در آدرس</b> (قالب، فونت، وزن، پالت، seed): هر طرح قابل بازسازی دقیق است؛ پایهٔ ویرایش (مرحلهٔ ۵) و ذخیره (مرحلهٔ ۷).</li>
   <li><b>توکن‌های رنگ مرکزی</b> و نمونهٔ رنگ هر تم با خود تم (<code>data-theme</code> روی swatch)، بدون تکرار رنگ.</li>
 </ul>
 </section>
@@ -615,6 +683,7 @@ Get-Content data\logs\app.log -Tail 60                  # ۶۰ خط آخر لا�
 <p class="lead">قرارداد نام ZIP: <code>Logo-Maker-vX.Y.Z.zip</code>. برای ادامه در چت جدید همان ZIP را بده؛ <code>docs/PROJECT_STATE.md</code> همه‌چیز را به Claude می‌گوید.</p>
 <div class="tw"><table>
 <tr><th>نسخه</th><th>تغییر</th></tr>
+<tr><td><code>0.2.0</code></td><td>مرحلهٔ ۲: موتور لوگو (۱۴ قالب، ۲۸ پالت، HarfBuzz برای فارسی/سورانی/لاتین/ترکیبی)، فیلتر پوشش فونت، شکستن خودکار نام بلند، آدرس <code>/logo.svg</code>، شبکهٔ نتایج با حالت خالی/بارگذاری/خطا، ۱۱۳ تست، مرحلهٔ دانلود فونت در CI.</td></tr>
 <tr><td><code>0.1.0</code></td><td>مرحلهٔ ۱: اسکلت Django، i18n سه‌زبانه، ۵ تم، صفحهٔ اصلی، ۴۰۴/۵۰۰، CSP، اسکریپت‌های اجرا و فونت، ۳۹ تست، CI، مستندات.</td></tr>
 </table></div>
 </section>
@@ -633,7 +702,7 @@ rm -rf data                 # بازنشانی داده‌های محلی (دی�
 .\scripts\run.ps1 fonts     # دانلود فونت‌ها
 Remove-Item -Recurse -Force .venv   # بازسازی محیط مجازی
 Remove-Item -Recurse -Force data    # بازنشانی داده‌های محلی</code></pre></div>
-<footer class="end">راهنمای لوگوساز · نسخهٔ 0.1.0 · با هر مرحله به‌روز می‌شود.</footer>
+<footer class="end">راهنمای لوگوساز · نسخهٔ 0.2.0 · با هر مرحله به‌روز می‌شود.</footer>
 </section>
 
 </div></main>

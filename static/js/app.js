@@ -1,4 +1,4 @@
-/* UI behaviour: theme picker and popover menus. No user-facing strings here. */
+/* UI behaviour: theme picker, popover menus, loading state. No user-facing strings here. */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -54,6 +54,25 @@
       if (menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
     });
   });
+
+  /* Show skeleton tiles while the next batch of logos is being generated. */
+  var form = document.querySelector("[data-generate-form]");
+  var loading = document.querySelector("[data-loading]");
+  var results = document.querySelector("[data-results]");
+  function setBusy(busy) {
+    if (!form || !loading) { return; }
+    loading.hidden = !busy;
+    if (results) { results.hidden = busy; }
+    if (busy) { form.setAttribute("aria-busy", "true"); } else { form.removeAttribute("aria-busy"); }
+  }
+  if (form && loading) {
+    form.addEventListener("submit", function () { setBusy(true); });
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest && event.target.closest(".more a");
+      if (link) { setBusy(true); }
+    });
+    window.addEventListener("pageshow", function (event) { if (event.persisted) { setBusy(false); } });
+  }
 
   markActive();
 })();

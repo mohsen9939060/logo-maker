@@ -13,12 +13,6 @@ from config.version import __version__
 from core import i18n
 
 
-@require_GET
-def home(request):
-    """Render the landing page (the logo engine arrives in step 2)."""
-    return render(request, "core/home.html")
-
-
 def set_language(request):
     """Store the chosen language in a cookie and go back to the previous page."""
     if request.method != "POST":

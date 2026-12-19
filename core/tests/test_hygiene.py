@@ -10,8 +10,12 @@ COLOR_LITERAL = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(")
 
 
 def _files(folder, suffixes):
+    """Source files under ``folder``; test folders may contain sample text."""
     base = ROOT / folder
-    return [p for p in base.rglob("*") if p.suffix in suffixes and p.is_file()]
+    return [
+        p for p in base.rglob("*")
+        if p.suffix in suffixes and p.is_file() and "tests" not in p.parts
+    ]
 
 
 class HygieneTests(SimpleTestCase):
@@ -21,6 +25,7 @@ class HygieneTests(SimpleTestCase):
         offenders = []
         for folder, suffixes in (
             ("core", {".py", ".html"}),
+            ("logos", {".py", ".html"}),
             ("config", {".py"}),
             ("templates", {".html"}),
             ("static/js", {".js"}),

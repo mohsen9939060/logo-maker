@@ -36,6 +36,9 @@ fi
 case "$CMD" in
   run)
     python manage.py check
+    if ! find assets/fonts -type f \( -name '*.ttf' -o -name '*.otf' \) 2>/dev/null | grep -q .; then
+      echo "[hint] no fonts yet: run ./scripts/run.sh fonts once, then reload the page"
+    fi
     echo "[run] open http://127.0.0.1:${PORT}  (Ctrl+C to stop)"
     exec python manage.py runserver "127.0.0.1:${PORT}"
     ;;

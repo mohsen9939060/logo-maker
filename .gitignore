@@ -15,7 +15,8 @@ staticfiles/
 *.pem
 *.key
 
-# Downloaded fonts (run scripts/fetch_fonts.py); keep the folder itself
+# Downloaded fonts (run scripts/fetch_fonts.py); keep the folder itself.
+# The tiny test fonts under logos/tests/fixtures are tracked on purpose.
 assets/fonts/*
 !assets/fonts/.gitkeep
 

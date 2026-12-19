@@ -31,9 +31,10 @@ class HomeTests(TestCase):
         html = Client().get("/").content.decode()
         self.assertEqual(html.count("data-theme-btn="), 5)
 
-    def test_touch_friendly_submit_is_disabled_for_now(self):
+    def test_form_has_required_name_field(self):
         html = Client().get("/").content.decode()
-        self.assertIn("disabled", html)
+        self.assertIn('name="name"', html)
+        self.assertIn("required", html)
 
 
 class SetLanguageTests(TestCase):

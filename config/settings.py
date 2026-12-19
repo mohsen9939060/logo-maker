@@ -36,9 +36,16 @@ ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]"] + [
 
 APP_VERSION = __version__
 
+# Folders scanned for logo fonts (.ttf/.otf, one sub-folder per family).
+# Override with LOGO_MAKER_FONT_DIRS (os.pathsep-separated).
+LOGO_FONT_DIRS = [
+    Path(p) for p in os.environ.get("LOGO_MAKER_FONT_DIRS", "").split(os.pathsep) if p
+] or [BASE_DIR / "assets" / "fonts"]
+
 INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "core",
+    "logos",
 ]
 
 MIDDLEWARE = [
@@ -83,6 +90,7 @@ TIME_ZONE = "UTC"
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_ROOT.mkdir(exist_ok=True)  # whitenoise warns if the folder is missing
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},

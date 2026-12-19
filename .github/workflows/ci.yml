@@ -29,6 +29,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Download fonts (real-font integration test; skipped if it fails)
+        continue-on-error: true
+        run: python scripts/fetch_fonts.py
+
       - name: Django system check
         run: python manage.py check
 
