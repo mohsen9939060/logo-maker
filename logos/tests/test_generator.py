@@ -3,7 +3,7 @@ import tempfile
 
 from django.test import SimpleTestCase, override_settings
 
-from logos import fonts as fontlib, generator, text
+from logos import fonts as fontlib, generator, icons, marks, text
 from logos.layouts import REGISTRY
 from logos.tests.helpers import CJK, CKB, FA, LATIN, LATIN_SLOGAN, FixtureFonts
 
@@ -96,3 +96,109 @@ class SpecTests(FixtureFonts, SimpleTestCase):
     def test_uncovered_slogan_is_dropped_not_fatal(self):
         spec = generator.spec_from_params(self.GOOD)
         self.assertIn("<svg", generator.render_svg(spec, LATIN, CJK))
+
+
+class SymbolGenerationTests(FixtureFonts, SimpleTestCase):
+    """Symbol modes, categories, relevance and the quality gate."""
+
+    def specs(self, name=LATIN, slogan="", **kw):
+        return generator.generate(name, slogan, 0, **kw)
+
+    def test_mix_has_both_kinds(self):
+        specs = self.specs(LATIN, LATIN_SLOGAN)
+        symbolic = [s for s in specs if s.symbol]
+        self.assertGreaterEqual(len(symbolic), 12)
+        self.assertGreaterEqual(len(specs) - len(symbolic), 12)
+        self.assertTrue(all(REGISTRY[s.layout].needs_symbol == bool(s.symbol) for s in specs))
+
+    def test_only_and_none_modes(self):
+        only = self.specs(symbol_mode="only")
+        self.assertEqual(len(only), generator.BATCH_SIZE)
+        self.assertTrue(all(REGISTRY[s.layout].needs_symbol and s.symbol for s in only))
+        none = self.specs(symbol_mode="none")
+        self.assertTrue(all(not s.symbol and not REGISTRY[s.layout].needs_symbol for s in none))
+
+    def test_unknown_mode_behaves_like_mix(self):
+        self.assertEqual(self.specs(symbol_mode="bogus"), self.specs(symbol_mode="mix"))
+
+    def test_category_filter(self):
+        food = {i.name for i in icons.in_category("food")}
+        for spec in self.specs(symbol_mode="only", category="food"):
+            self.assertTrue(spec.symbol.startswith("icon:"))
+            self.assertIn(spec.symbol.partition(":")[2], food)
+
+    def test_abstract_category_uses_marks_only(self):
+        specs = self.specs(symbol_mode="only", category="abstract")
+        self.assertTrue(all(s.symbol.startswith("mark:") for s in specs))
+        self.assertTrue(all(s.symbol.partition(":")[2] in marks.MARKS for s in specs))
+        self.assertTrue(all(s.layout not in generator.ICON_ONLY_LAYOUTS for s in specs))
+
+    def test_valid_category(self):
+        for good in ("", "abstract", "food", "tech"):
+            self.assertTrue(generator.valid_category(good))
+        self.assertFalse(generator.valid_category("nope"))
+
+    def test_related_icons_are_favoured(self):
+        symbols = [s.symbol for s in self.specs("Star Cafe", "", symbol_mode="only")]
+        self.assertGreaterEqual(symbols.count("icon:coffee") + symbols.count("icon:star"), 12)
+
+    def test_persian_name_finds_related_icons(self):
+        symbols = [s.symbol for s in self.specs(FA, "", symbol_mode="only")]
+        self.assertGreaterEqual(symbols.count("icon:coffee"), 6)
+
+    def test_all_returned_specs_pass_the_quality_gate_and_render(self):
+        for name in (LATIN, FA, CKB, "International Coffee Roasters Co"):
+            for spec in self.specs(name, "x"):
+                scene, _pal, ctx = generator.build_scene(spec, name, "x")
+                self.assertTrue(generator.passes_quality(scene, ctx), (name, spec))
+                generator.render_svg(spec, name, "x")
+
+    def test_quality_gate_rejects_bad_proportions(self):
+        class FakeScene:
+            width, height = 5000.0, 100.0
+
+        class FakeCtx:
+            name = type("N", (), {"height": 90.0})()
+            name_scale, has_slogan, slogan_scale_used = 1.0, False, 0.0
+
+        self.assertFalse(generator.passes_quality(FakeScene(), FakeCtx()))
+
+    def test_icon_only_layouts_never_get_marks(self):
+        for spec in self.specs(symbol_mode="only"):
+            if spec.layout in generator.ICON_ONLY_LAYOUTS:
+                self.assertTrue(spec.symbol.startswith("icon:"))
+                self.assertEqual(spec.frame, "")
+
+    def test_deterministic_with_symbol_options(self):
+        self.assertEqual(self.specs(symbol_mode="only", category="tech"), self.specs(symbol_mode="only", category="tech"))
+        self.assertNotEqual(self.specs(symbol_mode="only", category="tech"), self.specs(symbol_mode="only", category="food"))
+
+    def test_spec_roundtrip_and_old_urls(self):
+        spec = next(s for s in self.specs(symbol_mode="only") if s.frame)
+        self.assertEqual(generator.spec_from_params(spec.to_params()), spec)
+        old = {"layout": "wordmark", "font": "testvazir/TestVazir[wght].ttf", "weight": "700",
+               "palette": "zagros", "bg": "solid", "seed": "5"}
+        self.assertEqual(generator.spec_from_params(old).symbol, "")
+
+    def test_spec_rejects_bad_symbols(self):
+        base = {"layout": "symbol_left", "font": "testvazir/TestVazir[wght].ttf", "weight": "700",
+                "palette": "zagros", "bg": "solid", "seed": "5", "symbol": "icon:coffee"}
+        generator.spec_from_params(base)
+        for change in ({"symbol": "icon:nope"}, {"symbol": ""}, {"frame": "blob"}, {"sstyle": "fancy"}, {"symbol": "x"}):
+            with self.assertRaises(generator.SpecError, msg=str(change)):
+                generator.spec_from_params({**base, **change})
+
+    def test_render_cache_is_primed_by_generate(self):
+        specs = self.specs(LATIN, "", symbol_mode="mix")
+        key = (specs[0], LATIN, "", "tile")
+        self.assertIsNotNone(generator._SVG_CACHE.get(key))
+        self.assertEqual(generator.render_cached(specs[0], LATIN, ""), generator._SVG_CACHE.get(key))
+
+    def test_cache_evicts_oldest(self):
+        cache = generator._SvgCache(size=2)
+        cache.put("a", 1)
+        cache.put("b", 2)
+        cache.get("a")
+        cache.put("c", 3)
+        self.assertIsNone(cache.get("b"))
+        self.assertEqual((cache.get("a"), cache.get("c")), (1, 3))

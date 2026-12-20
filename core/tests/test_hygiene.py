@@ -49,5 +49,7 @@ class HygieneTests(SimpleTestCase):
 
     def test_secrets_not_in_repo(self):
         gitignore = (ROOT / ".gitignore").read_text(encoding="utf-8")
-        for needle in ("data/", ".venv/", ".env"):
+        for needle in ("/data/", ".venv/", ".env"):
             self.assertIn(needle, gitignore)
+        # an unanchored "data/" would also hide logos/data (the icon library)
+        self.assertNotIn("\ndata/\n", "\n" + gitignore)

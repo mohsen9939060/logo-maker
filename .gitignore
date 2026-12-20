@@ -6,8 +6,8 @@ venv/
 .pytest_cache/
 
 # Local runtime data: database, logs, secret key, user uploads
-data/
-staticfiles/
+/data/
+/staticfiles/
 
 # Secrets (never commit keys or passwords; use GitHub Secrets for CI)
 .env

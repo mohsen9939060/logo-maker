@@ -74,6 +74,7 @@ def two_line(c: Context):
     width = max(heavy.width, light.width)
     s1 = min(width / heavy.width, 1.7)
     s2 = min(width / light.width, 1.7)
+    c.name_scale = min(heavy.height * s1, light.height * s2) / max(c.name.height, 1)
     gap = 0.22 * E
     total = heavy.height * s1 + gap + light.height * s2
     top = -total / 2

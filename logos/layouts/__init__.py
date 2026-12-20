@@ -17,6 +17,7 @@ class LayoutInfo:
     func: callable
     min_words: int = 1
     max_chars: int = 99
+    needs_symbol: bool = False
     weights: tuple = (400, 500, 600, 700, 800)
 
 
@@ -30,7 +31,7 @@ def layout(key, **constraints):
 
 def _load():
     """Import the layout modules so their decorators run."""
-    from logos.layouts import basic, lockups, shapes  # noqa: F401
+    from logos.layouts import basic, lockups, shapes, symbols  # noqa: F401
 
 
 _load()

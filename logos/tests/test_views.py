@@ -70,6 +70,38 @@ class IndexTests(FixtureFonts, TestCase):
         self.assertEqual(response.status_code, 200)
         ET.fromstring(response.content)
 
+    def test_symbol_controls_render_and_keep_selection(self):
+        html = self.get(name=LATIN, symbols="only", category="food").content.decode()
+        self.assertRegex(html, r'<option value="only" selected>')
+        self.assertRegex(html, r'<option value="food" selected>')
+        self.assertEqual(html.count('<select class="input"'), 2)
+        self.assertIn("symbols=only", html)  # carried into the "more" link
+        self.assertIn("category=food", html)
+
+    def test_text_only_mode_has_no_symbols_in_tiles(self):
+        html = self.get(name=LATIN, symbols="none").content.decode()
+        self.assertNotIn("icon%3A", html)
+        self.assertNotIn("mark%3A", html)
+
+    def test_symbol_only_mode_shows_symbol_names(self):
+        html = self.get(name=LATIN, symbols="only", category="food").content.decode()
+        self.assertIn("icon%3A", html)
+        self.assertRegex(html, r"tile-meta[^<]*<span>[^<]*</span><span dir=\"ltr\">[^<]+ \u00b7 [a-z0-9-]+</span>")
+
+    def test_invalid_symbol_options_are_ignored(self):
+        html = self.get(name=LATIN, symbols="bogus", category="nope").content.decode()
+        self.assertRegex(html, r'<option value="mix" selected>')
+        self.assertRegex(html, r'<option value="" selected>')
+        self.assertEqual(html.count('class="logo-tile"'), generator.BATCH_SIZE)
+
+    def test_every_category_option_is_translated(self):
+        for lang in i18n.LANGUAGES:
+            client = Client()
+            client.cookies[i18n.LANGUAGE_COOKIE] = lang
+            html = client.get("/", {"name": LATIN}).content.decode()
+            self.assertNotRegex(html, r"category\.[a-z]+|symbols\.[a-z]+")
+            self.assertEqual(html.count("<option"), 3 + 16)
+
     def test_missing_fonts_alert(self):
         with tempfile.TemporaryDirectory() as empty, override_settings(LOGO_FONT_DIRS=[empty]):
             fontlib.clear_catalog_cache()

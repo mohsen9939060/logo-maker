@@ -6,7 +6,7 @@ from django.shortcuts import render
 from django.urls import reverse
 from django.views.decorators.http import require_GET
 
-from logos import fonts as fontlib, generator, text as textlib
+from logos import fonts as fontlib, generator, icons, text as textlib
 
 
 def _int(value, default, low, high):
@@ -21,16 +21,29 @@ def _query(name, slogan, **extra):
     return urlencode({"name": name, "slogan": slogan, **extra})
 
 
+def _options(values, selected, label_prefix):
+    """<option> data: value, translation key and selected flag."""
+    return [{"value": v, "label_key": f"{label_prefix}.{v or 'all'}", "selected": v == selected} for v in values]
+
+
 @require_GET
 def index(request):
     """Home page: the form plus the grid of generated logos."""
     name = textlib.clean(request.GET.get("name"), textlib.MAX_NAME_LEN)
     slogan = textlib.clean(request.GET.get("slogan"), textlib.MAX_SLOGAN_LEN)
     page = _int(request.GET.get("p"), 0, 0, generator.MAX_PAGE)
-    context = {"name": name, "slogan": slogan, "tiles": [], "error": None}
+    mode = request.GET.get("symbols", "mix")
+    mode = mode if mode in generator.SYMBOL_MODES else "mix"
+    category = request.GET.get("category", "")
+    category = category if generator.valid_category(category) else ""
+    context = {
+        "name": name, "slogan": slogan, "tiles": [], "error": None,
+        "symbol_modes": _options(generator.SYMBOL_MODES, mode, "symbols"),
+        "categories": _options(("", *icons.categories(), generator.ABSTRACT), category, "category"),
+    }
     if name:
         try:
-            specs = generator.generate(name, slogan, page)
+            specs = generator.generate(name, slogan, page, symbol_mode=mode, category=category)
         except generator.NoFontsError:
             context["error"] = "fonts_missing"
         except generator.NoCoverageError as exc:
@@ -44,11 +57,14 @@ def index(request):
                     "src": f"{base}?{_query(name, slogan, **spec.to_params())}",
                     "layout_key": f"layout.{spec.layout}",
                     "font_name": catalog.get(spec.font).name,
+                    "symbol": spec.symbol.partition(":")[2],
                 }
                 for spec in specs
             ]
             if page < generator.MAX_PAGE:
-                context["more_url"] = f"{reverse('home')}?{_query(name, slogan, p=page + 1)}"
+                context["more_url"] = (
+                    f"{reverse('home')}?{_query(name, slogan, symbols=mode, category=category, p=page + 1)}"
+                )
     return render(request, "logos/home.html", context)
 
 

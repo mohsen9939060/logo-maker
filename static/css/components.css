@@ -200,3 +200,6 @@
 
 @media (min-width: 36rem) { .logo-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 62rem) { .logo-grid { grid-template-columns: repeat(3, 1fr); } }
+
+select.input { cursor: pointer; }
+.tile-meta { flex-wrap: wrap; }

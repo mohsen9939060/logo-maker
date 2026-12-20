@@ -1,6 +1,7 @@
 # Logo Maker (لوگوساز)
 
-Offline logo generator: type a brand name (and optional slogan), get dozens of logo variants.
+Offline logo generator: type a brand name (and optional slogan), get dozens of logo variants
+with icons, frames and abstract marks.
 No AI, no external API. Persian, Sorani Kurdish and English, with correct RTL shaping.
 
 - Project memory and next steps: [`docs/PROJECT_STATE.md`](docs/PROJECT_STATE.md)

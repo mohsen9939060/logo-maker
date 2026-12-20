@@ -2,6 +2,18 @@
 
 Format: [SemVer](https://semver.org). Newest first.
 
+## 0.3.0 - 2026-12-19
+### Added
+- Symbols: 244 curated Lucide icons (ISC) in 14 categories, 16 generated abstract marks, 9 frames, line/duotone/solid styles.
+- 6 new symbol layouts (symbol_left, symbol_top, symbol_divider, symbol_emblem, symbol_stamp, symbol_behind): 20 layouts total.
+- Related-symbol matching from brand words in Persian, Sorani and English (51-concept dictionary + Lucide tags).
+- Form controls: symbol mode (mixed / symbol only / text only) and symbol category.
+- Quality gate that drops logos with tiny names/slogans or extreme proportions; SVG render cache.
+- 47 new tests (160 total). `scripts/dev/build_icons.py` regenerates the icon data.
+### Changed
+- Monogram layouts use all 9 frames. Wrapped (two-line) names no longer use the dot-accent layout.
+- Locale catalogs grew to 87 keys.
+
 ## 0.2.0 - 2026-12-19
 ### Added
 - Logo engine (`logos` app): text to SVG outlines via HarfBuzz (Persian, Sorani, Latin, mixed).

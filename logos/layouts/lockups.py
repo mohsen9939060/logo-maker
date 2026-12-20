@@ -1,5 +1,6 @@
 """Lockups with a monogram, a side bar or an underline bar."""
 from logos import text as textlib
+from logos.frames import glyph_box
 from logos.layouts import layout
 from logos.layouts.context import (
     E, MONO_KINDS, Context, fit_scale, mono_shape, put_slogan,
@@ -36,8 +37,9 @@ def _monogram(c, s, cx, cy, size):
         mono_shape(s, kind, cx, cy, size, stroke=c.pal.hex("primary"), sw=0.07 * E)
         color = c.pal.hex("primary")
     if letter.d:
-        scale = fit_scale(letter, size * 0.5, size * 0.46)
-        s.text(letter, cx, cy, scale, color)
+        gx, gy, gs = glyph_box(kind, cx, cy, size)
+        scale = fit_scale(letter, gs * 0.9, gs * 0.84)
+        s.text(letter, gx, gy, scale, color)
 
 
 @layout("monogram_left", weights=(500, 600, 700, 800), max_chars=24)

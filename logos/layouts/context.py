@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from random import Random
 
 from logos import svg, text as textlib
+from logos.frames import FRAMES, draw_frame
 from logos.text import balanced_split
 from logos.palettes import Palette
 from logos.shaping import TextPath
@@ -24,6 +25,9 @@ class Context:
     raw_name: str
     words: list = field(default_factory=list)
     wrapped: bool = False  # the name is drawn on two lines
+    symbol: object = None  # SymbolPlan for layouts that show a symbol
+    name_scale: float = 1.0  # effective scale of the name (layouts may enlarge/shrink it)
+    slogan_scale_used: float = 0.0  # effective scale of the slogan, set by put_slogan
 
     @property
     def has_slogan(self):
@@ -51,19 +55,11 @@ class Context:
 
 
 def mono_shape(scene, kind, cx, cy, size, **paint):
-    """Draw a monogram container (circle, squircle, hexagon or leaf) centered at (cx, cy)."""
-    half = size / 2
-    if kind == "circle":
-        scene.circle(cx, cy, half, **paint)
-    elif kind == "hex":
-        scene.polygon(svg.polygon_points(cx, cy, half * 1.05, 6, -90), **paint)
-    elif kind == "leaf":
-        scene.rect(cx - half, cy - half, size, size, (half, size * 0.12, half, size * 0.12), **paint)
-    else:  # squircle
-        scene.rect(cx - half, cy - half, size, size, size * 0.3, **paint)
+    """Draw a monogram container (any frame kind) centered at (cx, cy)."""
+    draw_frame(scene, kind, cx, cy, size, **paint)
 
 
-MONO_KINDS = ("circle", "squircle", "hex", "leaf")
+MONO_KINDS = FRAMES
 
 
 def fit_scale(tp, max_w, max_h):
@@ -74,6 +70,7 @@ def fit_scale(tp, max_w, max_h):
 def put_slogan(c, scene, x, y_top, target_width, anchor="c", color=None):
     """Place the slogan with its ink top at ``y_top``; return its bottom y."""
     scale = c.slogan_scale(target_width)
+    c.slogan_scale_used = scale
     cy = y_top + c.slogan.height * scale / 2
     scene.text(c.slogan, x, cy, scale, color or c.pal.hex("secondary"), anchor)
     return y_top + c.slogan.height * scale

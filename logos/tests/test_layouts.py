@@ -14,8 +14,17 @@ FONTS = ("testvazir/TestVazir[wght].ttf", "teststatic/TestStatic-Bold.ttf")
 PALETTES = ("porcelain_indigo", "noir_gold", "zagros", "crimson_black")
 
 
+SYMBOL_COMBOS = (
+    ("icon:coffee", "", "line"), ("icon:rocket", "hex", "solid"), ("mark:petals", "", "duotone"),
+    ("icon:star", "shield", "duotone"), ("mark:bars", "", "line"), ("icon:book-open", "scallop", "line"),
+    ("icon:heart", "arch", "solid"), ("icon:tree-pine", "diamond", "line"),
+)
+
+
 def _spec(layout, font, palette, seed, bg="solid", case="as_is", tracking=0):
-    return generator.LogoSpec(layout, font, 700, palette, bg, seed, case, tracking)
+    """Spec for any layout; symbol layouts get a rotating symbol/frame/style combination."""
+    symbol, frame, style = SYMBOL_COMBOS[seed % len(SYMBOL_COMBOS)] if REGISTRY[layout].needs_symbol else ("", "", "line")
+    return generator.LogoSpec(layout, font, 700, palette, bg, seed, case, tracking, symbol, frame, style)
 
 
 class LayoutRenderTests(FixtureFonts, SimpleTestCase):
@@ -45,13 +54,18 @@ class LayoutRenderTests(FixtureFonts, SimpleTestCase):
                             svg = generator.render_svg(spec, name, slogan)
                             self.check_svg(svg, f"{layout}/{label}/{font}/{palette}")
                             count += 1
-        self.assertGreater(count, 1500)
+        self.assertGreater(count, 2000)
 
     def test_case_and_tracking_variants(self):
         for layout in REGISTRY:
             for case in ("upper", "lower", "as_is"):
                 svg = generator.render_svg(_spec(layout, FONTS[0], PALETTES[0], 1, case=case, tracking=24), "Star Cafe", LATIN_SLOGAN)
                 self.check_svg(svg, f"{layout}/{case}")
+
+    def test_symbol_layouts_require_a_symbol(self):
+        spec = generator.LogoSpec("symbol_left", FONTS[0], 700, PALETTES[0], "solid", 1)
+        with self.assertRaises(generator.SpecError):
+            generator.render_svg(spec, "Star", "")
 
     def test_layouts_are_deterministic(self):
         for layout in REGISTRY:

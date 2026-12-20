@@ -111,6 +111,30 @@ class Scene:
         xs, ys = [p[0] for p in points], [p[1] for p in points]
         self.shape(d, (min(xs), min(ys), max(xs), max(ys)), stroke=stroke, sw=sw, cap=cap)
 
+    def icon(self, d, fd, cx, cy, size, stroke, sw_units, fill=None, fill_opacity=0.25, opacity=None):
+        """Draw a 24-grid line icon scaled to ``size``; optional soft fill of its closed shapes."""
+        k = size / 24
+        parts = []
+        if fill and fd:
+            parts.append(f'<path d="{fd}" fill="{fill}" fill-opacity="{_n(fill_opacity)}" stroke="none"/>')
+        parts.append(
+            f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="{_n(sw_units)}" '
+            'stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+        extra = f' opacity="{_n(opacity)}"' if opacity is not None else ""
+        self.items.append(
+            f'<g transform="translate({_n(cx - size / 2)} {_n(cy - size / 2)}) scale({_n(k)})"{extra}>{"".join(parts)}</g>'
+        )
+        self._grow(cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2)
+
+    def merge(self, other, opacity=None):
+        """Append another scene's items (optionally faded) and grow the bounding box."""
+        if not other.items:
+            return
+        body = "".join(other.items)
+        self.items.append(f'<g opacity="{_n(opacity)}">{body}</g>' if opacity is not None else body)
+        self._grow(*other.bbox)
+
     @property
     def width(self):
         """Scene width."""

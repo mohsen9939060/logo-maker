@@ -35,6 +35,11 @@ class RealFontsTests(SimpleTestCase):
                         bad.append((item.key, name))
         self.assertEqual(bad, [])
 
+    def test_symbolic_batches_render_with_real_fonts(self):
+        for name, slogan in ((LATIN, LATIN_SLOGAN), (FA, ""), (CKB, "")):
+            for spec in generator.generate(name, slogan, 0, symbol_mode="only"):
+                ET.fromstring(generator.render_svg(spec, name, slogan))
+
     def test_real_batches_render(self):
         for name, slogan in ((LATIN, LATIN_SLOGAN), (FA, ""), (CKB, ""), (MIXED, "")):
             for page in (0, 1):

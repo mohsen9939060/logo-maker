@@ -15,6 +15,18 @@
       <label for="brand-slogan">{% t 'home.form.slogan.label' %}</label>
       <input class="input" id="brand-slogan" name="slogan" type="text" dir="auto" maxlength="60" autocomplete="off" placeholder="{% t 'home.form.slogan.placeholder' %}" value="{{ slogan }}">
     </div>
+    <div class="field">
+      <label for="symbol-mode">{% t 'home.form.symbols.label' %}</label>
+      <select class="input" id="symbol-mode" name="symbols">
+        {% for opt in symbol_modes %}<option value="{{ opt.value }}"{% if opt.selected %} selected{% endif %}>{% t opt.label_key %}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="symbol-category">{% t 'home.form.category.label' %}</label>
+      <select class="input" id="symbol-category" name="category">
+        {% for opt in categories %}<option value="{{ opt.value }}"{% if opt.selected %} selected{% endif %}>{% t opt.label_key %}</option>{% endfor %}
+      </select>
+    </div>
     <div class="actions">
       <button class="btn btn-primary" type="submit">{% t 'home.form.generate' %}</button>
     </div>
@@ -46,7 +58,7 @@
     {% for tile in tiles %}
     <li class="logo-tile">
       <img src="{{ tile.src }}" alt="{% t tile.layout_key %} — {{ name }}" width="800" height="600" loading="lazy" decoding="async">
-      <p class="tile-meta"><span>{% t tile.layout_key %}</span><span dir="ltr">{{ tile.font_name }}</span></p>
+      <p class="tile-meta"><span>{% t tile.layout_key %}</span><span dir="ltr">{{ tile.font_name }}{% if tile.symbol %} · {{ tile.symbol }}{% endif %}</span></p>
     </li>
     {% endfor %}
   </ul>
