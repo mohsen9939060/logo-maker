@@ -68,3 +68,45 @@ class CatalogTests(SimpleTestCase):
             self.assertEqual(catalog.slogan_font("lalezar", cp).family, "vazirmatn")
             self.assertEqual(catalog.slogan_font("vazirmatn", cp).family, "vazirmatn")
             self.assertIsNone(catalog.slogan_font("vazirmatn", text.required_codepoints(CJK)))
+
+
+class CatalogOriginTests(SimpleTestCase):
+    """User folders are scanned with their own key prefix and metadata."""
+
+    def test_user_dir_layout(self):
+        import json
+        import shutil
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "my-family"
+            folder.mkdir()
+            shutil.copy(FIXTURE_FONTS / "teststatic" / "TestStatic-Bold.ttf", folder / "my-family-abc.ttf")
+            (folder / "meta.json").write_text(json.dumps({"label": "Nice Name", "allow_slogan": True,
+                                                          "files": {"my-family-abc.ttf": {"warning": True}}}))
+            catalog = Catalog([FIXTURE_FONTS], user_dirs=[tmp], disabled={"teststatic"})
+        item = catalog.get("user/my-family/my-family-abc.ttf")
+        self.assertEqual((item.family, item.name, item.origin, item.allow_slogan, item.warning),
+                         ("user-my-family", "Nice Name", "user", True, True))
+        self.assertFalse(item.display_only)
+        self.assertEqual(catalog.get("teststatic/TestStatic-Bold.ttf").origin, "bundled")
+        self.assertFalse(catalog.is_enabled("teststatic"))
+        cp = text.required_codepoints(LATIN)
+        self.assertEqual(catalog.usable_families(cp, origin="user"), ["user-my-family"])
+        self.assertNotIn("teststatic", catalog.usable_families(cp))
+        self.assertEqual(catalog.enabled_count(), 2)
+
+    def test_broken_meta_is_ignored(self):
+        import shutil
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "fam"
+            folder.mkdir()
+            shutil.copy(FIXTURE_FONTS / "teststatic" / "TestStatic-Bold.ttf", folder / "f.ttf")
+            (folder / "meta.json").write_text("{broken")
+            item = next(iter(Catalog([], user_dirs=[tmp]).files.values()))
+        self.assertTrue(item.display_only)
+        self.assertEqual(item.name, "Test Static")
+
+    def test_script_flags(self):
+        item = Catalog([FIXTURE_FONTS]).get("teststatic/TestStatic-Regular.ttf")
+        self.assertEqual(item.scripts(), (True, True, True))

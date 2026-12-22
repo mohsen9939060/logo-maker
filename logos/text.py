@@ -74,6 +74,13 @@ def _strong_direction(ch):
     return None
 
 
+def _run_direction(ch):
+    """Direction used when splitting runs: digits always read left-to-right, even inside Persian text."""
+    if unicodedata.bidirectional(ch) in ("EN", "AN"):
+        return "ltr"
+    return _strong_direction(ch)
+
+
 def is_rtl(text):
     """Base direction: first strong character decides (Arabic script wins ties)."""
     for ch in text:
@@ -95,7 +102,7 @@ def split_runs(text):
     """Split ``text`` into direction runs; neutrals join the run they follow."""
     runs, buf, current = [], "", None
     for ch in text:
-        direction = _strong_direction(ch)
+        direction = _run_direction(ch)
         if direction and current and direction != current:
             runs.append(Run(buf, current == "rtl"))
             buf = ""
@@ -104,7 +111,19 @@ def split_runs(text):
         buf += ch
     if buf:
         runs.append(Run(buf, (current or "ltr") == "rtl"))
-    return runs
+    return _settle_spaces(runs, is_rtl(text))
+
+
+def _settle_spaces(runs, paragraph_rtl):
+    """Spaces between runs of different direction take the paragraph direction (Unicode rule N2)."""
+    runs = list(runs)
+    for i in range(len(runs) - 1):
+        left, right = runs[i], runs[i + 1]
+        spaces = len(left.text) - len(left.text.rstrip())
+        if spaces and left.rtl != paragraph_rtl and right.rtl == paragraph_rtl:
+            runs[i] = Run(left.text[: len(left.text) - spaces], left.rtl)
+            runs[i + 1] = Run(left.text[len(left.text) - spaces:] + right.text, right.rtl)
+    return [run for run in runs if run.text]
 
 
 def visual_runs(text):

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n_tags %}
+{% block title %}{% t 'fonts.title' %} · {% t 'app.name' %}{% endblock %}
+{% block content %}
+<section class="hero" aria-labelledby="fonts-title">
+  <h1 id="fonts-title">{% t 'fonts.title' %}</h1>
+  <p class="lead">{% t 'fonts.subtitle' %}</p>
+
+  {% if ok_count %}<div class="alert alert-ok" role="status"><div><p>{% t 'fonts.status.ok' count=ok_count %}</p></div></div>{% endif %}
+  {% if errors %}
+  <div class="alert" role="alert"><div>
+    <p><b>{% t 'fonts.status.errors' %}</b></p>
+    <ul class="plain">{% for item in errors %}<li>{% t item.key %} ({{ item.count }})</li>{% endfor %}</ul>
+  </div></div>
+  {% endif %}
+
+  <form class="form-grid upload" method="post" action="{% url 'fonts_upload' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="field wide">
+      <label for="font-file">{% t 'fonts.upload.file' %}</label>
+      <input class="input" id="font-file" name="font" type="file" accept=".ttf,.otf,.woff,.woff2" multiple required aria-describedby="font-help">
+      <p class="hint" id="font-help">{% t 'fonts.upload.help' mb=max_mb %}</p>
+    </div>
+    <label class="check wide"><input type="checkbox" name="allow_slogan" value="1"><span>{% t 'fonts.upload.slogan' %}</span></label>
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">{% t 'fonts.upload.submit' %}</button>
+      <p class="hint">{% t 'fonts.license_note' %}</p>
+    </div>
+  </form>
+</section>
+
+<section class="section" aria-labelledby="mine-title">
+  <h2 id="mine-title">{% t 'fonts.mine.title' %}</h2>
+  {% if mine %}
+  <ul class="font-list">{% for row in mine %}{% include "partials/font_card.html" %}{% endfor %}</ul>
+  {% else %}<div class="state"><p>{% t 'fonts.mine.empty' %}</p></div>{% endif %}
+</section>
+
+<section class="section" aria-labelledby="bundled-title">
+  <h2 id="bundled-title">{% t 'fonts.bundled.title' %}</h2>
+  {% if bundled %}
+  <ul class="font-list">{% for row in bundled %}{% include "partials/font_card.html" %}{% endfor %}</ul>
+  {% else %}<div class="state"><p>{% t 'fonts.bundled.empty' %}</p></div>{% endif %}
+</section>
+{% endblock %}

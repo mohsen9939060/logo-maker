@@ -13,6 +13,7 @@ BATCH_SIZE = 48
 MAX_PAGE = 20
 BG_MODES = ("solid", "gradient", "none")
 SYMBOL_MODES = ("mix", "only", "none")
+FONT_SOURCES = ("all", "mine")
 ABSTRACT = "abstract"
 MIN_NAME_PX, MIN_SLOGAN_PX = 30.0, 12.0  # quality gate, measured on the 800x600 tile
 CASES = ("as_is", "upper", "lower")
@@ -32,6 +33,10 @@ class NoCoverageError(LogoError):
     def __init__(self, missing):
         super().__init__("no font covers all characters")
         self.missing = missing
+
+
+class NoUserFontsError(LogoError):
+    """"Only my fonts" was requested but the user has no enabled fonts of their own."""
 
 
 class SpecError(LogoError):
@@ -256,18 +261,20 @@ def _pick_symbol(rng, layout, icon_cycle, mark_cycle, related):
     return f"icon:{name}", frame, style
 
 
-def generate(name, slogan="", page=0, count=BATCH_SIZE, symbol_mode="mix", category=""):
+def generate(name, slogan="", page=0, count=BATCH_SIZE, symbol_mode="mix", category="", fonts_source="all"):
     """Return ``count`` varied LogoSpecs for ``name``; deterministic for equal arguments."""
     catalog = fontlib.get_catalog()
-    if not len(catalog):
+    if not catalog.enabled_count():
         raise NoFontsError()
+    origin = "user" if fonts_source == "mine" else None
+    if origin and not catalog.has_user_fonts():
+        raise NoUserFontsError()
     name_cp = textlib.required_codepoints(name)
-    families = catalog.usable_families(name_cp)
+    families = catalog.usable_families(name_cp, origin=origin)
     if not families:
-        covered = set().union(*(f.coverage for f in catalog.files.values()))
-        raise NoCoverageError(sorted(chr(c) for c in name_cp - covered))
+        raise NoCoverageError(sorted(chr(c) for c in name_cp - catalog.covered_codepoints(origin)))
     symbol_mode = symbol_mode if symbol_mode in SYMBOL_MODES else "mix"
-    rng = random.Random(f"{name}|{slogan}|{page}|{symbol_mode}|{category}")
+    rng = random.Random(f"{name}|{slogan}|{page}|{symbol_mode}|{category}|{origin}")
     arabic = textlib.has_arabic_script(name)
     icon_names, mark_keys = _symbol_pools(category)
     layout_cycle = _cycle(_eligible_layouts(name, symbol_mode, bool(icon_names)), rng)

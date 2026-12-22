@@ -36,16 +36,23 @@ def index(request):
     mode = mode if mode in generator.SYMBOL_MODES else "mix"
     category = request.GET.get("category", "")
     category = category if generator.valid_category(category) else ""
+    source = request.GET.get("fonts", "all")
+    source = source if source in generator.FONT_SOURCES else "all"
     context = {
         "name": name, "slogan": slogan, "tiles": [], "error": None,
+        "font_sources": _options(generator.FONT_SOURCES, source, "fonts.source"),
         "symbol_modes": _options(generator.SYMBOL_MODES, mode, "symbols"),
         "categories": _options(("", *icons.categories(), generator.ABSTRACT), category, "category"),
     }
     if name:
         try:
-            specs = generator.generate(name, slogan, page, symbol_mode=mode, category=category)
+            specs = generator.generate(
+                name, slogan, page, symbol_mode=mode, category=category, fonts_source=source
+            )
         except generator.NoFontsError:
             context["error"] = "fonts_missing"
+        except generator.NoUserFontsError:
+            context["error"] = "no_user_fonts"
         except generator.NoCoverageError as exc:
             context["error"] = "no_coverage"
             context["missing"] = " ".join(exc.missing[:12])
@@ -63,7 +70,7 @@ def index(request):
             ]
             if page < generator.MAX_PAGE:
                 context["more_url"] = (
-                    f"{reverse('home')}?{_query(name, slogan, symbols=mode, category=category, p=page + 1)}"
+                    f"{reverse('home')}?{_query(name, slogan, symbols=mode, category=category, fonts=source, p=page + 1)}"
                 )
     return render(request, "logos/home.html", context)
 

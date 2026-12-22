@@ -74,5 +74,12 @@
     window.addEventListener("pageshow", function (event) { if (event.persisted) { setBusy(false); } });
   }
 
+  /* Forms with data-confirm ask before submitting (text comes from the server, translated). */
+  [].slice.call(document.querySelectorAll("form[data-confirm]")).forEach(function (confirmForm) {
+    confirmForm.addEventListener("submit", function (event) {
+      if (!window.confirm(confirmForm.getAttribute("data-confirm"))) { event.preventDefault(); }
+    });
+  });
+
   markActive();
 })();

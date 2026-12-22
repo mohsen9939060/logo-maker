@@ -2,6 +2,18 @@
 
 Format: [SemVer](https://semver.org). Newest first.
 
+## 0.4.0 - 2026-12-19
+### Added
+- Fonts page (`/fonts/`): every font with a preview strip and Latin/Persian/Sorani badges.
+- Add your own fonts (TTF, OTF, WOFF, WOFF2; WOFF is converted); validation of format, structure, usable letters, italic, duplicates and limits.
+- Delete your fonts; turn any font family on or off (state in `data/fonts_state.json`).
+- "Only my fonts" option on the home form; user fonts may be allowed for slogans; slogans fall back to the name font instead of being dropped.
+- 72 new tests (232 total) including path-traversal, damaged-font and end-to-end upload cases.
+### Fixed
+- Numbers inside Persian text were drawn reversed (321 instead of 123); numbers are now their own left-to-right run and spaces follow Unicode rule N2.
+### Changed
+- `requirements.txt`: added `brotli` (WOFF2). Django's upload file-count guard raised to 100 (the app limits uploads to 20).
+
 ## 0.3.0 - 2026-12-19
 ### Added
 - Symbols: 244 curated Lucide icons (ISC) in 14 categories, 16 generated abstract marks, 9 frames, line/duotone/solid styles.

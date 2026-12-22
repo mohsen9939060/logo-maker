@@ -3,9 +3,9 @@ import tempfile
 
 from django.test import SimpleTestCase, override_settings
 
-from logos import fonts as fontlib, generator, icons, marks, text
+from logos import fonts as fontlib, generator, icons, marks, text, userfonts
 from logos.layouts import REGISTRY
-from logos.tests.helpers import CJK, CKB, FA, LATIN, LATIN_SLOGAN, FixtureFonts
+from logos.tests.helpers import CJK, CKB, FA, LATIN, LATIN_SLOGAN, FixtureFonts, font_bytes
 
 
 class GenerateTests(FixtureFonts, SimpleTestCase):
@@ -202,3 +202,55 @@ class SymbolGenerationTests(FixtureFonts, SimpleTestCase):
         cache.put("c", 3)
         self.assertIsNone(cache.get("b"))
         self.assertEqual((cache.get("a"), cache.get("c")), (1, 3))
+
+
+class FontSourceTests(FixtureFonts, SimpleTestCase):
+    """The fonts source option and turned-off fonts."""
+
+    def add_mine(self):
+        return userfonts.add_font("m.ttf", font_bytes("teststatic/TestStatic-Regular.ttf"), label="Mine")
+
+    def test_mine_uses_only_user_fonts(self):
+        self.add_mine()
+        specs = generator.generate(LATIN, "x", 0, fonts_source="mine")
+        self.assertEqual(len(specs), generator.BATCH_SIZE)
+        self.assertTrue(all(s.font.startswith("user/") for s in specs))
+
+    def test_all_uses_both_sources(self):
+        self.add_mine()
+        origins = {s.font.startswith("user/") for s in generator.generate(LATIN, "x", 0)}
+        self.assertEqual(origins, {True, False})
+
+    def test_sources_give_different_batches(self):
+        self.add_mine()
+        self.assertNotEqual(generator.generate(LATIN, "", 0, fonts_source="mine"), generator.generate(LATIN, "", 0, fonts_source="all"))
+
+    def test_mine_without_user_fonts_raises(self):
+        with self.assertRaises(generator.NoUserFontsError):
+            generator.generate(LATIN, "", 0, fonts_source="mine")
+
+    def test_mine_with_uncovered_text_reports_missing_characters(self):
+        self.add_mine()
+        with self.assertRaises(generator.NoCoverageError) as ctx:
+            generator.generate(CJK, "", 0, fonts_source="mine")
+        self.assertIn(CJK[0], ctx.exception.missing)
+
+    def test_turned_off_family_is_never_generated(self):
+        userfonts.set_enabled("testvazir", False)
+        self.assertTrue(all("testvazir" not in s.font for s in generator.generate(LATIN, "x")))
+
+    def test_everything_off_raises_no_fonts(self):
+        for family in ("testvazir", "teststatic"):
+            userfonts.set_enabled(family, False)
+        with self.assertRaises(generator.NoFontsError):
+            generator.generate(LATIN)
+
+    def test_old_logo_urls_still_render_after_a_font_is_turned_off(self):
+        spec = generator.generate(LATIN, "x")[0]
+        userfonts.set_enabled(spec.font.split("/")[0], False)
+        self.assertIn("<svg", generator.render_svg(spec, LATIN, "x"))
+
+    def test_user_font_with_slogan_renders(self):
+        self.add_mine()
+        spec = generator.generate(LATIN, "Fresh", 0, fonts_source="mine")[0]
+        self.assertIn("<svg", generator.render_svg(spec, LATIN, "Fresh"))

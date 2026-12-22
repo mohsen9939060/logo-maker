@@ -27,6 +27,12 @@
         {% for opt in categories %}<option value="{{ opt.value }}"{% if opt.selected %} selected{% endif %}>{% t opt.label_key %}</option>{% endfor %}
       </select>
     </div>
+    <div class="field">
+      <label for="font-source">{% t 'home.form.fonts.label' %}</label>
+      <select class="input" id="font-source" name="fonts">
+        {% for opt in font_sources %}<option value="{{ opt.value }}"{% if opt.selected %} selected{% endif %}>{% t opt.label_key %}</option>{% endfor %}
+      </select>
+    </div>
     <div class="actions">
       <button class="btn btn-primary" type="submit">{% t 'home.form.generate' %}</button>
     </div>
@@ -42,7 +48,12 @@
   {% if error == "fonts_missing" %}
   <div class="alert" role="alert"><div>
     <h2 id="results-title">{% t 'error.fonts_missing.title' %}</h2>
-    <p>{% t 'error.fonts_missing.text' %}</p>
+    <p>{% t 'error.fonts_missing.text' %} <a href="{% url 'fonts' %}">{% t 'nav.fonts' %}</a></p>
+  </div></div>
+  {% elif error == "no_user_fonts" %}
+  <div class="alert" role="alert"><div>
+    <h2 id="results-title">{% t 'error.no_user_fonts.title' %}</h2>
+    <p>{% t 'error.no_user_fonts.text' %} <a href="{% url 'fonts' %}">{% t 'nav.fonts' %}</a></p>
   </div></div>
   {% elif error == "no_coverage" %}
   <div class="alert" role="alert"><div>

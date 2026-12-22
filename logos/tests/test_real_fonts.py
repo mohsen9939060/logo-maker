@@ -1,5 +1,7 @@
 """Integration test over the real downloaded fonts (skipped when they are absent)."""
+import tempfile
 import unittest
+from pathlib import Path
 import xml.etree.ElementTree as ET
 
 from django.conf import settings
@@ -17,7 +19,11 @@ class RealFontsTests(SimpleTestCase):
     """Every font that claims to cover a text must draw it without .notdef boxes."""
 
     def setUp(self):
-        self._override = override_settings(LOGO_FONT_DIRS=[REAL])
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self._override = override_settings(
+            LOGO_FONT_DIRS=[REAL], USER_FONTS_DIR=Path(self._tmp.name) / "u", FONTS_STATE_FILE=Path(self._tmp.name) / "s.json",
+        )
         self._override.enable()
         fontlib.clear_catalog_cache()
         self.addCleanup(self._override.disable)

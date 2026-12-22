@@ -76,3 +76,12 @@ class ShapingTests(SimpleTestCase):
 
     def test_blank_lines_are_ignored(self):
         self.assertEqual(self.shape("Star\n\n").d, self.shape("Star").d)
+
+    def test_persian_digits_keep_reading_order(self):
+        """A number inside Persian text is drawn left-to-right: 123, never 321."""
+        digits = "\u06f1\u06f2\u06f3"
+        alone = self.shape(digits)
+        inside = self.shape(FA + " " + digits)
+        reversed_digits = self.shape(digits[::-1])
+        self.assertNotEqual(alone.d, reversed_digits.d)
+        self.assertTrue(alone.d.split("M")[1][:20] in inside.d)  # the first digit's outline starts the number run

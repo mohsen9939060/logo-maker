@@ -1,0 +1,32 @@
+{% load i18n_tags %}
+<li class="font-card{% if not row.enabled %} is-off{% endif %}">
+  <img src="{{ row.preview }}" alt="{% t 'fonts.preview.alt' name=row.name %}" width="800" height="140" loading="lazy" decoding="async">
+  <div class="font-body">
+    <h3 dir="auto">{{ row.name }}</h3>
+    <p class="chips">
+      {% for script, on in row.scripts %}{% with key="fonts.badge."|add:script %}<span class="chip {% if on %}chip-on{% else %}chip-off{% endif %}">{% t key %} {% if on %}✓{% else %}✗{% endif %}</span>{% endwith %}{% endfor %}
+      {% if not row.enabled %}<span class="chip chip-off">{% t 'fonts.disabled' %}</span>{% endif %}
+      {% if row.slogan_ok %}<span class="chip chip-on">{% t 'fonts.slogan_ok' %}</span>{% endif %}
+    </p>
+    <p class="meta">
+      {% if row.weights_kind == "variable" %}{% t 'fonts.weights.variable' min=row.weights.0 max=row.weights.1 %}{% else %}{% t 'fonts.weights.static' weights=row.weights_text %}{% endif %}
+      · {% t 'fonts.files' count=row.files %}
+    </p>
+    {% if row.warning %}<p class="warn-text">{% t 'fonts.warning.restricted' %}</p>{% endif %}
+    <div class="card-actions">
+      <form method="post" action="{% url 'fonts_toggle' %}">
+        {% csrf_token %}
+        <input type="hidden" name="family" value="{{ row.family }}">
+        <input type="hidden" name="enabled" value="{% if row.enabled %}0{% else %}1{% endif %}">
+        <button class="btn btn-secondary" type="submit">{% if row.enabled %}{% t 'fonts.disable' %}{% else %}{% t 'fonts.enable' %}{% endif %}</button>
+      </form>
+      {% if row.is_user %}
+      <form method="post" action="{% url 'fonts_delete' %}" data-confirm="{% t 'fonts.delete.confirm' %}">
+        {% csrf_token %}
+        <input type="hidden" name="family" value="{{ row.family }}">
+        <button class="btn btn-danger" type="submit">{% t 'fonts.delete' %}</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</li>

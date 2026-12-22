@@ -4,13 +4,13 @@
 
 ## 1) خلاصه
 - برنامهٔ محلی ساخت لوگو از **متن** (نام برند + شعار اختیاری): ده‌ها طرح شیک، SVG، خروجی بدون پس‌زمینه و با پس‌زمینه. بدون عکس، بدون AI/API.
-- نسخهٔ فعلی: **0.3.0** · مرحلهٔ ۳ از ۹ · تاریخ: 2026-12-19
-- وضعیت: پوسته + موتور لوگو + **نماد و ترکیب** آماده (۲۰ قالب، ۲۴۴ آیکون Lucide، ۱۶ شکل انتزاعی، ۹ قاب، ۲۸ پالت، ۳۰ فونت؛ فارسی/سورانی/لاتین/ترکیبی). خروجی‌گیری، مدیریت فونت کاربر، ویرایش و ذخیره هنوز نیست.
+- نسخهٔ فعلی: **0.4.0** · مرحلهٔ ۴ از ۹ · تاریخ: 2026-12-19
+- وضعیت: پوسته + موتور لوگو + نماد و ترکیب + **مدیریت فونت** آماده (۲۰ قالب، ۲۴۴ آیکون، ۱۶ شکل انتزاعی، ۹ قاب، ۲۸ پالت، ۳۰ فونت + فونت کاربر؛ فارسی/سورانی/لاتین/ترکیبی). خروجی‌گیری، ویرایش/ترکیب و ذخیره هنوز نیست.
 
 ## 2) پلتفرم، زبان، فناوری، ترجیحات
 - پلتفرم هدف: Linux (Ubuntu 26 اولویت)؛ Windows 11 فقط برای توسعه. بدون اندروید (و هرگز Android Studio).
 - زبان‌های برنامه: fa (rtl)، ckb سۆرانی (rtl)، en (ltr). متن فقط در `core/locales/*.json`.
-- فناوری: Python 3.12+، Django 5.2–6.0، SQLite، HTML/CSS/JS ساده. وابستگی‌ها: Django، whitenoise، uharfbuzz، fonttools (بدون Chromium/cairo در زمان اجرا).
+- فناوری: Python 3.12+، Django 5.2–6.0، SQLite، HTML/CSS/JS ساده. وابستگی‌ها: Django، whitenoise، uharfbuzz، fonttools، brotli (WOFF2) (بدون Chromium/cairo در زمان اجرا).
 - مخزن: ریپوی **خصوصی** GitHub. دستورها: bash اول، سپس PowerShell.
 - ترجیحات کاربر: صحبت فارسی؛ کد و کامنت و docstring انگلیسی؛ هر پیام فقط یک مرحله؛ ZIP کامل `Logo-Maker-vX.Y.Z.zip`؛ حدس نزن، سؤال کوتاه بپرس؛ ریشه‌یابی نه وصله.
 - ورودی‌ها: فقط متن (+ انتخابگر «حالت نماد» و «دستهٔ نماد»). SVG فقط برای ساخت/خروجی (نه آپلود). فونت ~۳۰ عدد + قابلیت افزودن فونت کاربر. نماد: Lucide (MIT) + شکل‌های هندسی. خروجی: PNG شفاف، PNG با پس‌زمینه، SVG، PDF، ICO/favicon، اندازه‌های شبکه‌های اجتماعی.
@@ -26,6 +26,7 @@
 - فونت رابط: Vazirmatn woff2 در `static/ui/fonts`. فونت‌های لوگو جدا در `assets/fonts` (با اسکریپت؛ داخل گیت نیست).
 - متن ← path با `uharfbuzz` + `fontTools` (انجام شد): shaping درست فارسی/سورانی، SVG مستقل از فونت. برنامهٔ مرحلهٔ ۶: PNG/PDF از همان مسیرها بدون Chromium (پیشنهاد: `cairosvg` یا رسترساز خودمان؛ تصمیم در مرحلهٔ ۶).
 - کارت‌ها `<img src=/logo.svg?...>` هستند (نه SVG درون‌خطی): ID گرادیان‌ها تداخل نمی‌کند و مرحلهٔ ۶ از همین آدرس دانلود می‌دهد.
+- فونت کاربر: `data/user_fonts/<slug>/` (کلید کاتالوگ `user/<slug>/<file>`، خانوادهٔ `user-<slug>`، `meta.json` شامل label/allow_slogan/hash/warning)؛ وضعیت خاموش/روشن `data/fonts_state.json` (id خانواده؛ فونت خاموش فقط از `usable_families` و تولید حذف می‌شود، `get(key)` همچنان کار می‌کند). نام فایل آپلودی هرگز استفاده نمی‌شود (slug + sha256[:10]). WOFF/WOFF2 → TTF/OTF با fontTools+brotli. فونت کاربر پیش‌فرض `display_only` (شعار با companion؛ آخرین چاره خود فونت نام).
 - نماد: آیکون Lucide (۲۴۴، ISC، داخل `logos/data/icons.json`، ساخته با `scripts/dev/build_icons.py`) یا شکل انتزاعی (`marks.py`)، با قاب (`frames.py`) و سبک خطی/دوتُن/توپر. نمادِ هم‌معنا: `data/concepts.json` (۵۱ مفهوم fa/ckb/en) + تگ‌های Lucide؛ ۷۰٪ انتخاب‌ها از ۶ آیکون مرتبط‌تر (بدون AI).
 - دروازهٔ کیفیت `generator.passes_quality`: نام ≥۳۰px، شعار ≥۱۲px روی بوم ۸۰۰×۶۰۰ و نسبت ابعاد معقول؛ بدشکل‌ها قبل از نمایش حذف می‌شوند. SVGها هنگام `generate` در کش LRU می‌روند.
 - `LogoSpec` (layout, font, weight, palette, bg, seed, case, tracking, symbol, frame, sstyle) کوچک و hashable است و در URL می‌رود؛ هر طرح قابل بازسازی دقیق است (پایهٔ مراحل ۵ و ۷). Layout ها فقط `Context → Scene` هستند و با `@layout` ثبت می‌شوند.
@@ -36,13 +37,13 @@
 ## 4) نقشهٔ فایل‌ها
 - `manage.py` · `requirements.txt` · `.gitignore` · `README.md` · `CHANGELOG.md`
 - `config/settings.py` (شامل `LOGO_FONT_DIRS`) · `urls.py` · `version.py` (تنها منبع نسخه) · `wsgi.py` `asgi.py`
-- `core/` پوسته: `i18n.py` · `themes.py` · `views.py` · `middleware/{language,security}.py` · `context_processors.py` · `templatetags/i18n_tags.py` · `locales/{fa,ckb,en}.json` (۸۷ کلید) · `tests/` (۳۹ تست)
-- `logos/text.py` · `fonts.py` · `shaping.py` (HarfBuzz→path، چندخطی) · `palettes.py` (۲۸) · `svg.py` (Scene، icon، merge، compose) · `generator.py` (LogoSpec، build_scene، render، generate، quality gate، `_SvgCache`)
+- `core/` پوسته: `i18n.py` · `themes.py` · `views.py` · `middleware/{language,security}.py` · `context_processors.py` · `templatetags/i18n_tags.py` · `locales/{fa,ckb,en}.json` (۱۳۱ کلید) · `tests/` (۳۹ تست)
+- `logos/text.py` (bidi: ارقام run چپ‌به‌راست جدا؛ قاعدهٔ N2 برای فاصله‌ها) · `fonts.py` (Catalog با origin/disabled/meta) · `userfonts.py` (add/delete/toggle/validate) · `previews.py` · `font_views.py` (`/fonts/`، upload/delete/toggle/preview.svg) · `shaping.py` (HarfBuzz→path، چندخطی) · `palettes.py` (۲۸) · `svg.py` (Scene، icon، merge، compose) · `generator.py` (LogoSpec، build_scene، render، generate، quality gate، `_SvgCache`)
 - `logos/icons.py` (کتابخانه + `relevant()`) · `frames.py` (۹ قاب + `glyph_box`) · `marks.py` (۱۶ شکل) · `symbols.py` (`SymbolPlan`: draw با `ink/opacity/bare`)
 - `logos/layouts/` `__init__.py` (رجیستری، `needs_symbol`) · `context.py` · `basic.py` · `shapes.py` · `lockups.py` · `symbols.py` (symbol_left/top/divider/emblem/stamp/behind)
 - `logos/data/` `icons.json` · `concepts.json` · `LICENSE-lucide.txt`
-- `logos/views.py` + `urls.py`: `/` (فرم+شبکه، پارامترهای `name slogan p symbols category`) و `/logo.svg` · `logos/tests/` (۱۲۱ تست + `fixtures/fonts`)
-- `templates/base.html`, `partials/`, `logos/home.html`, `404.html`, `500.html`
+- `logos/views.py` + `urls.py`: `/` (فرم+شبکه، پارامترهای `name slogan p symbols category`) و `/logo.svg` · `logos/tests/` (۱۹۳ تست + `fixtures/fonts`)
+- `templates/base.html`, `partials/{header,footer,font_card}.html`, `logos/{home,fonts}.html`, `404.html`, `500.html`
 - `static/css/{tokens,base,components}.css` · `static/js/{theme-init,app}.js` · `static/ui/fonts/vazirmatn.woff2` · `static/img/favicon.svg`
 - `scripts/run.sh` / `run.ps1` · `scripts/fetch_fonts.py` · `scripts/dev/build_icons.py` · `.github/workflows/ci.yml` (بدون تغییر در این نسخه)
 - `docs/PROJECT_STATE.md` · `docs/Manual.html` (۱۷ بخش)
@@ -51,15 +52,15 @@
 - ✅ ۱ اسکلت، i18n، ۵ تم، تست و CI، مستندات (0.1.0)
 - ✅ ۲ موتور لوگو (0.2.0)
 - ✅ ۳ نماد، قاب، شکل انتزاعی، ترکیب نماد+متن (0.3.0)
-- ⏳ ۴ مدیریت فونت کاربر (افزودن/حذف/اعتبارسنجی)  ← بعدی
-- ⏳ ۵ ویرایش و ترکیب، علاقه‌مندی ⭐، «مشابه این بساز»
+- ✅ ۴ مدیریت فونت: افزودن/اعتبارسنجی/حذف/خاموش‌روشن/پیش‌نمایش، «فقط فونت‌های من» (0.4.0)
+- ⏳ ۵ ویرایش و ترکیب، علاقه‌مندی ⭐، «مشابه این بساز»  ← بعدی
 - ⏳ ۶ خروجی‌ها (PNG/SVG/PDF/ICO/اندازه‌های اجتماعی/ZIP)
 - ⏳ ۷ SQLite، تاریخچه، Backup/Restore
 - ⏳ ۸ صفحهٔ عیب‌یابی و لاگ قابل کپی، دسترس‌پذیری
 - ⏳ ۹ بستهٔ .deb/AppImage با Actions
 
 ## 6) باگ‌ها و بدهی‌های شناخته‌شده
-- ظاهر UI (شبکه، فرم دو انتخابگر) روی مرورگر واقعی **تست نشده**؛ SVG لوگوها با cairosvg رندر و بصری بازبینی شدند (لاتین، فارسی، سورانی، ترکیبی، نام بلند، نماد، شکل انتزاعی).
+- ظاهر UI (شبکه، سه انتخابگر، صفحهٔ فونت‌ها، لینک سربرگ در ۳۶۰px) روی مرورگر واقعی **تست نشده**؛ SVG لوگوها با cairosvg رندر و بصری بازبینی شدند (لاتین، فارسی، سورانی، ترکیبی، نام بلند، نماد، شکل انتزاعی).
 - `run.ps1` روی Windows و `ci.yml` روی GitHub واقعی اجرا نشده‌اند.
 - ترجمهٔ سۆرانی بازبینی بومی نشده (کلیدهای جدید: دسته‌ها، حالت‌های نماد، ۶ قالب).
 - کیفیت طراحی ذهنی است؛ منتظر بازخورد دربارهٔ قالب‌های ضعیف/محبوب (برچسب «قالب · فونت · نماد» زیر کارت).
@@ -69,7 +70,11 @@
 - آپلود نماد/SVG دلخواه کاربر پیاده نشده (تصمیم: فعلاً فقط فهرست منتخب).
 - bidi ساده است؛ نام بلند تک‌کلمه‌ای شکسته نمی‌شود؛ شعار با حرف بدون فونت بی‌صدا حذف می‌شود.
 - `dot_accent` برای نام دوخطی به `wordmark` برمی‌گردد. `symbol_stamp` فقط نام ≤۱۶ نویسه.
-- کاتالوگ فونت فقط با `clear_catalog_cache()` تازه می‌شود (مرحلهٔ ۴ باید صدایش کند).
+- کاتالوگ فونت درون‌پروسه کش می‌شود؛ افزودن/حذف/خاموش‌کردن از UI کش را پاک می‌کند، ولی تغییر دستی فایل‌ها نیاز به ری‌استارت دارد.
+- فونت WOFF2 که از TTF موجود تبدیل شده «تکراری» تشخیص داده نمی‌شود (هش بعد از تبدیل متفاوت است).
+- فونت‌های تک‌فایلی `.ttc` پذیرفته نمی‌شوند (عمداً).
+- فایل فونت یک قالب باینری پیچیده است؛ پارس با fontTools/HarfBuzz روی فایل ناموثق ریسک نظری دارد (برنامهٔ محلی تک‌کاربره).
+- پیش‌نمایش‌ها تنبل بارگذاری می‌شوند؛ با فونت‌های بسیار سنگین ممکن است کند باشد.
 - کش رندر (`_SvgCache`، ۱۰۲۴) در حافظهٔ پروسه است؛ با ری‌استارت پاک می‌شود (مشکلی نیست، دوباره ساخته می‌شود).
 - `check --deploy` سه هشدار HTTPS (عمداً).
 
@@ -79,9 +84,10 @@
 - ❓ هیچ سؤال فنی دیگری باز نیست.
 
 ## 8) قدم بعدی دقیق
-بعد از تأیید تست‌ها، در چت جدید بنویس: «ZIP پیوست است. مرحلهٔ ۴ (مدیریت فونت) را شروع کن.» (سؤال‌های احتمالی مرحلهٔ ۴: فرمت‌های مجاز فونت، حداکثر حجم، حذف فونت‌های دانلودشده، پیش‌نمایش).
+بعد از تأیید تست‌ها، در چت جدید بنویس: «ZIP پیوست است. مرحلهٔ ۵ (ویرایش و ترکیب) را شروع کن.» (سؤال‌های احتمالی مرحلهٔ ۵: چه چیزهایی قابل تغییر باشد؛ نحوهٔ «ترکیب دو انتخاب»؛ علاقه‌مندی‌ها فقط تا بستن مرورگر یا ماندگار (SQLite مرحلهٔ ۷)؟).
 
 ## 9) CHANGELOG کوتاه
+- 0.4.0 (2026-12-19): مرحلهٔ ۴ — صفحهٔ فونت‌ها (افزودن TTF/OTF/WOFF/WOFF2، اعتبارسنجی، پیش‌نمایش، حذف، خاموش/روشن)، «فقط فونت‌های من»، شعار با فونت شخصی، اصلاح جهت ارقام/فاصله در bidi، ۲۳۲ تست.
 - 0.3.0 (2026-12-19): مرحلهٔ ۳ — ۲۴۴ آیکون Lucide، ۱۶ شکل انتزاعی، ۹ قاب، سبک‌های خطی/دوتُن/توپر، ۶ قالب ترکیبی (جمعاً ۲۰)، نمادِ هم‌معنا (fa/ckb/en)، انتخابگرهای فرم، دروازهٔ کیفیت، کش رندر، ۱۶۰ تست.
 - 0.2.0 (2026-12-19): مرحلهٔ ۲ — موتور لوگو (۱۴ قالب، ۲۸ پالت، HarfBuzz، پوشش فونت، نام بلند دوخطی، `/logo.svg`، شبکهٔ نتایج)، ۱۱۳ تست، مرحلهٔ فونت در CI.
 - 0.1.0 (2026-12-19): مرحلهٔ ۱ — اسکلت Django، i18n سه‌زبانه، ۵ تم، CSP، اسکریپت‌های اجرا و فونت، ۳۹ تست، CI، مستندات.

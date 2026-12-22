@@ -8,6 +8,8 @@ from xml.sax.saxutils import escape, quoteattr
 
 TILE_W, TILE_H = 800, 600
 TILE_INNER_W, TILE_INNER_H = 620, 410
+STRIP_W, STRIP_H = 800, 140  # font preview strips
+STRIP_INNER_W, STRIP_INNER_H = 720, 84
 
 
 def _n(value):
@@ -149,14 +151,15 @@ class Scene:
 def compose(scene, palette, bg_mode, title, canvas="tile"):
     """Fit ``scene`` into a canvas and return a complete SVG document string.
 
-    bg_mode: 'solid' | 'gradient' | 'none'. canvas: 'tile' (4:3 preview) or
+    bg_mode: 'solid' | 'gradient' | 'none'. canvas: 'tile' (4:3 preview), 'strip' (wide font preview) or
     'tight' (cropped to the logo with a small margin).
     """
     x0, y0, x1, y1 = scene.bbox
     w, h = max(x1 - x0, 1), max(y1 - y0, 1)
-    if canvas == "tile":
-        cw, ch = TILE_W, TILE_H
-        s = min(TILE_INNER_W / w, TILE_INNER_H / h)
+    if canvas in ("tile", "strip"):
+        cw, ch = (TILE_W, TILE_H) if canvas == "tile" else (STRIP_W, STRIP_H)
+        inner_w, inner_h = (TILE_INNER_W, TILE_INNER_H) if canvas == "tile" else (STRIP_INNER_W, STRIP_INNER_H)
+        s = min(inner_w / w, inner_h / h)
         tx = (cw - w * s) / 2 - x0 * s
         ty = (ch - h * s) / 2 - y0 * s
     else:

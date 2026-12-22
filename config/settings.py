@@ -9,6 +9,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = Path(os.environ.get("LOGO_MAKER_DATA_DIR", BASE_DIR / "data"))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 (DATA_DIR / "logs").mkdir(exist_ok=True)
+USER_FONTS_DIR = DATA_DIR / "user_fonts"  # fonts added on the Fonts page
+USER_FONTS_DIR.mkdir(exist_ok=True)
+FONTS_STATE_FILE = DATA_DIR / "fonts_state.json"  # families the user turned off
+# Uploads are checked by the app (size, format, count of 20); Django only guards at 100.
+DATA_UPLOAD_MAX_NUMBER_FILES = 100
 
 
 def _load_secret_key():

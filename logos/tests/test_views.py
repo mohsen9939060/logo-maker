@@ -74,7 +74,7 @@ class IndexTests(FixtureFonts, TestCase):
         html = self.get(name=LATIN, symbols="only", category="food").content.decode()
         self.assertRegex(html, r'<option value="only" selected>')
         self.assertRegex(html, r'<option value="food" selected>')
-        self.assertEqual(html.count('<select class="input"'), 2)
+        self.assertEqual(html.count('<select class="input"'), 3)
         self.assertIn("symbols=only", html)  # carried into the "more" link
         self.assertIn("category=food", html)
 
@@ -100,7 +100,7 @@ class IndexTests(FixtureFonts, TestCase):
             client.cookies[i18n.LANGUAGE_COOKIE] = lang
             html = client.get("/", {"name": LATIN}).content.decode()
             self.assertNotRegex(html, r"category\.[a-z]+|symbols\.[a-z]+")
-            self.assertEqual(html.count("<option"), 3 + 16)
+            self.assertEqual(html.count("<option"), 3 + 16 + 2)
 
     def test_missing_fonts_alert(self):
         with tempfile.TemporaryDirectory() as empty, override_settings(LOGO_FONT_DIRS=[empty]):

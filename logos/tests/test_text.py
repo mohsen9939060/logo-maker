@@ -41,6 +41,27 @@ class DirectionTests(SimpleTestCase):
         self.assertEqual([r.rtl for r in runs], [True, False])
         self.assertEqual("".join(r.text for r in runs), MIXED)
 
+    def test_digits_are_their_own_left_to_right_run(self):
+        persian_digits = "\u06f1\u06f2\u06f3"
+        runs = text.split_runs(FA + " " + persian_digits)
+        self.assertEqual([(r.text, r.rtl) for r in runs], [(FA + " ", True), (persian_digits, False)])
+        visual = text.visual_runs(FA + " " + persian_digits)
+        self.assertEqual(visual[0].text, persian_digits)  # the number sits at the end of reading: leftmost
+        number_first = text.visual_runs("24 " + FA)
+        self.assertEqual([r.rtl for r in number_first], [True, False])  # Persian left, number right
+
+    def test_space_between_a_number_and_persian_text_goes_to_the_paragraph_direction(self):
+        digits = "\u06f1\u06f2"
+        runs = text.split_runs(digits + " " + FA)
+        self.assertEqual([(r.text, r.rtl) for r in runs], [(digits, False), (" " + FA, True)])
+        # in a left-to-right paragraph the space stays with the left-to-right text
+        latin = text.split_runs("Star " + FA)
+        self.assertEqual([(r.text, r.rtl) for r in latin], [("Star ", False), (FA, True)])
+
+    def test_digits_do_not_change_paragraph_direction(self):
+        self.assertTrue(text.is_rtl("24 " + FA))
+        self.assertFalse(text.is_rtl("24"))
+
     def test_visual_order_reversed_for_rtl_paragraph(self):
         visual = text.visual_runs(MIXED)
         self.assertEqual([r.rtl for r in visual], [False, True])
