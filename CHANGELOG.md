@@ -2,6 +2,24 @@
 
 Format: [SemVer](https://semver.org). Newest first.
 
+## 0.6.0 - 2026-12-25
+### Added
+- Downloads from the editor: SVG, PNG (also transparent), PDF, ICO, and a ZIP with social sizes.
+- `CLAUDE.md` handoff file.
+- `cairosvg` dependency (needs system libcairo2).
+
+## 0.5.0 - 2026-12-19
+### Added
+- Logo editor (`/edit/`): layout, font and weight, letter case/spacing, palette or custom colors, background, symbol, frame and style, with live preview and contrast warnings.
+- Custom palettes from five user colors (exact hex in the SVG; filled-shape text color chosen automatically).
+- Persistent favorites (star on every tile) stored in SQLite; favorites page.
+- "Make similar": lock layout, colors, font or symbol and vary the rest.
+- Combine two favorites into up to 30 hybrids (layout, type, colors, symbol, symbol look from A or B).
+- `Favorite` model and migration; `run.sh`/`run.ps1` now run `migrate`.
+- 76 new tests (308 total) and an end-to-end check including persistence across a server restart.
+### Changed
+- Home tiles show star, edit and similar actions; the header has a Favorites link.
+
 ## 0.4.0 - 2026-12-19
 ### Added
 - Fonts page (`/fonts/`): every font with a preview strip and Latin/Persian/Sorani badges.

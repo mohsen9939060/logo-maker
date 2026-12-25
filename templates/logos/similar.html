@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n_tags %}
+{% block title %}{% t 'similar.title' %} · {{ state.name }} · {% t 'app.name' %}{% endblock %}
+{% block content %}
+<section class="editor-head">
+  <h1>{% t 'similar.title' %}</h1>
+  <p class="lead">{% t 'similar.subtitle' %}</p>
+  <nav class="tabs" aria-label="{% t 'similar.title' %}">
+    {% for lock in locks %}{% if lock.disabled %}<span class="tab is-disabled" aria-disabled="true">{% t lock.label_key %}</span>{% else %}<a class="tab{% if lock.active %} is-active{% endif %}" href="{{ lock.url }}"{% if lock.active %} aria-current="page"{% endif %}>{% t lock.label_key %}</a>{% endif %}{% endfor %}
+  </nav>
+  <p><a href="{{ back_url }}">{% t 'edit.back' %}</a></p>
+</section>
+
+<section class="section" aria-labelledby="orig-title">
+  <h2 id="orig-title">{% t 'similar.original' %}</h2>
+  <ul class="logo-grid single">{% with tile=original %}{% include "partials/logo_tile.html" %}{% endwith %}</ul>
+</section>
+
+<section class="section" aria-labelledby="sim-title">
+  <div class="results-head"><h2 id="sim-title">{% t 'results.title' %}</h2><p class="count" role="status">{% t 'results.count' count=tiles|length %}</p></div>
+  <ul class="logo-grid">{% for tile in tiles %}{% include "partials/logo_tile.html" %}{% endfor %}</ul>
+  {% if more_url %}<p class="more"><a class="btn btn-primary" href="{{ more_url }}">{% t 'results.more' %}</a></p>{% endif %}
+</section>
+{% endblock %}

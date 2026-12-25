@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n_tags %}
+{% block title %}{% t 'combine.title' %} · {% t 'app.name' %}{% endblock %}
+{% block content %}
+<section class="editor-head">
+  <h1>{% t 'combine.title' %}</h1>
+  <p class="lead">{% t 'combine.subtitle' %}</p>
+  <p><a href="{% url 'favorites' %}">{% t 'nav.favorites' %}</a></p>
+</section>
+{% if error %}
+<div class="alert" role="alert"><div><h2>{% t 'combine.error.title' %}</h2><p>{% t 'combine.error.text' %}</p></div></div>
+{% else %}
+<section class="section parents" aria-label="A B">
+  <ul class="logo-grid pair">
+    <li class="parent"><h2>{% t 'combine.a' %}</h2><ul class="logo-grid single">{% with tile=a %}{% include "partials/logo_tile.html" %}{% endwith %}</ul></li>
+    <li class="parent"><h2>{% t 'combine.b' %}</h2><ul class="logo-grid single">{% with tile=b %}{% include "partials/logo_tile.html" %}{% endwith %}</ul></li>
+  </ul>
+</section>
+<section class="section" aria-labelledby="mix-title">
+  <div class="results-head"><h2 id="mix-title">{% t 'results.title' %}</h2><p class="count" role="status">{% t 'combine.count' count=hybrids|length %}</p></div>
+  {% if hybrids %}
+  <ul class="logo-grid">{% for tile in hybrids %}{% include "partials/logo_tile.html" %}{% endfor %}</ul>
+  {% else %}<div class="state"><p>{% t 'combine.empty' %}</p></div>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

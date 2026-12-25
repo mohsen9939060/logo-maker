@@ -1,0 +1,29 @@
+{% load i18n_tags %}
+<li class="logo-tile{% if tile.available == False %} is-missing{% endif %}">
+  {% if tile.available == False %}
+  <div class="tile-missing">
+    <p><b dir="auto">{{ tile.name }}</b></p>
+    <p>{% t 'favorites.unavailable' %}</p>
+    <form method="post" action="{% url 'favorite_remove' %}">{% csrf_token %}
+      <input type="hidden" name="id" value="{{ tile.fav_id }}">
+      <button class="btn btn-danger" type="submit">{% t 'fonts.delete' %}</button>
+    </form>
+  </div>
+  {% else %}
+  <img src="{{ tile.src }}" alt="{% t tile.layout_key %} — {{ tile.name }}" width="800" height="600" loading="lazy" decoding="async">
+  <div class="tile-actions">
+    {% if select %}<label class="pick" title="{% t 'tile.select' %}"><input type="checkbox" name="f" value="{{ tile.fav_id }}" form="combine-form" data-pick><span class="sr-only">{% t 'tile.select' %}</span></label>{% endif %}
+    <button type="button" class="icon-action star" data-star data-url="{% url 'favorite_toggle' %}" data-spec="{{ tile.query }}" aria-pressed="{% if tile.starred %}true{% else %}false{% endif %}" aria-label="{% t 'tile.star' %}" title="{% t 'tile.star' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg>
+    </button>
+    <a class="icon-action" href="{{ tile.edit_url }}" aria-label="{% t 'tile.edit' %}" title="{% t 'tile.edit' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+    </a>
+    <a class="icon-action" href="{{ tile.similar_url }}" aria-label="{% t 'tile.similar' %}" title="{% t 'tile.similar' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="7" width="12" height="12" rx="2.5"/><path d="M8.5 4.5h9a2.5 2.5 0 0 1 2.5 2.5v9"/></svg>
+    </a>
+  </div>
+  <p class="tile-meta"><span>{% t tile.layout_key %}</span><span dir="ltr">{{ tile.font_name }}{% if tile.symbol %} · {{ tile.symbol }}{% endif %}</span></p>
+  {% if tile.sources %}<p class="tile-meta parts">{% t 'combine.parts' l=tile.sources.l t=tile.sources.t c=tile.sources.c s=tile.sources.s k=tile.sources.k %}</p>{% endif %}
+  {% endif %}
+</li>

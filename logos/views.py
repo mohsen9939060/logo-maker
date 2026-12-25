@@ -6,7 +6,7 @@ from django.shortcuts import render
 from django.urls import reverse
 from django.views.decorators.http import require_GET
 
-from logos import fonts as fontlib, generator, icons, text as textlib
+from logos import fonts as fontlib, generator, export, icons, text as textlib, tiles
 
 
 def _int(value, default, low, high):
@@ -57,17 +57,7 @@ def index(request):
             context["error"] = "no_coverage"
             context["missing"] = " ".join(exc.missing[:12])
         else:
-            catalog = fontlib.get_catalog()
-            base = reverse("logo_svg")
-            context["tiles"] = [
-                {
-                    "src": f"{base}?{_query(name, slogan, **spec.to_params())}",
-                    "layout_key": f"layout.{spec.layout}",
-                    "font_name": catalog.get(spec.font).name,
-                    "symbol": spec.symbol.partition(":")[2],
-                }
-                for spec in specs
-            ]
+            context["tiles"] = tiles.make_tiles(specs, name, slogan, fontlib.get_catalog())
             if page < generator.MAX_PAGE:
                 context["more_url"] = (
                     f"{reverse('home')}?{_query(name, slogan, symbols=mode, category=category, fonts=source, p=page + 1)}"
@@ -89,4 +79,24 @@ def logo_svg(request):
         return HttpResponse(str(exc), status=400, content_type="text/plain")
     response = HttpResponse(svg, content_type="image/svg+xml; charset=utf-8")
     response["Cache-Control"] = "private, max-age=300"
+    return response
+
+
+@require_GET
+def export_logo(request):
+    """Download one logo; ``fmt`` picks the file type."""
+    name = textlib.clean(request.GET.get("name"), textlib.MAX_NAME_LEN)
+    slogan = textlib.clean(request.GET.get("slogan"), textlib.MAX_SLOGAN_LEN)
+    fmt = request.GET.get("fmt", "")
+    if not name or fmt not in export.TYPES:
+        return HttpResponse("name and a valid fmt are required", status=400, content_type="text/plain")
+    try:
+        spec = generator.spec_from_params(request.GET)
+        data, content_type = export.build(fmt, spec, name, slogan)
+    except export.RendererMissing as exc:
+        return HttpResponse(str(exc), status=503, content_type="text/plain")
+    except generator.LogoError as exc:
+        return HttpResponse(str(exc), status=400, content_type="text/plain")
+    response = HttpResponse(data, content_type=content_type)
+    response["Content-Disposition"] = f'attachment; filename="logo.{fmt}"'
     return response

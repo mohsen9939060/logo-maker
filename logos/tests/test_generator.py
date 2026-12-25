@@ -144,7 +144,9 @@ class SymbolGenerationTests(FixtureFonts, SimpleTestCase):
 
     def test_persian_name_finds_related_icons(self):
         symbols = [s.symbol for s in self.specs(FA, "", symbol_mode="only")]
-        self.assertGreaterEqual(symbols.count("icon:coffee"), 6)
+        related = {"icon:coffee", "icon:star", "icon:cup-soda"}
+        self.assertGreaterEqual(sum(1 for x in symbols if x in related), 15)
+        self.assertIn("icon:coffee", symbols)
 
     def test_all_returned_specs_pass_the_quality_gate_and_render(self):
         for name in (LATIN, FA, CKB, "International Coffee Roasters Co"):

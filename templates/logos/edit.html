@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load i18n_tags %}
+{% block title %}{% t 'edit.title' %} · {{ state.name }} · {% t 'app.name' %}{% endblock %}
+{% block content %}
+<section class="editor-head">
+  <h1>{% t 'edit.title' %}</h1>
+  <p class="lead">{% t 'edit.subtitle' %}</p>
+</section>
+
+<form class="editor" method="get" action="{% url 'edit' %}" data-autosubmit>
+  <input type="hidden" name="seed" value="{{ seed }}">
+
+  <div class="preview-pane">
+    {% if error %}
+    <div class="alert" role="alert"><div><h2>{% t 'edit.error.title' %}</h2><p>{% t 'edit.error.text' %}</p></div></div>
+    {% else %}
+    <img class="preview" src="{{ preview }}" alt="{{ state.name }}" width="800" height="600">
+    {% endif %}
+    {% for key in warnings %}<p class="warn-text" role="status">{% t key %}</p>{% endfor %}
+    <ul class="preview-actions">
+      <li><ul class="tile-actions">
+        <li><button type="button" class="icon-action star" data-star data-url="{% url 'favorite_toggle' %}" data-spec="{{ tile.query }}" aria-pressed="{% if tile.starred %}true{% else %}false{% endif %}" aria-label="{% t 'tile.star' %}" title="{% t 'tile.star' %}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg></button></li>
+      </ul>
+    <p class="export-links">
+      <a class="btn" href="{% url 'export' %}?{{ tile.query }}&amp;fmt=zip" download>{% t 'export.zip' %}</a>
+      <a class="btn" href="{% url 'export' %}?{{ tile.query }}&amp;fmt=png" download>{% t 'export.png' %}</a>
+      <a class="btn" href="{% url 'export' %}?{{ tile.query }}&amp;fmt=png&amp;bg=none" download>{% t 'export.clear' %}</a>
+      <a class="btn" href="{% url 'export' %}?{{ tile.query }}&amp;fmt=svg" download>{% t 'export.svg' %}</a>
+      <a class="btn" href="{% url 'export' %}?{{ tile.query }}&amp;fmt=pdf" download>{% t 'export.pdf' %}</a>
+      <a class="btn" href="{% url 'export' %}?{{ tile.query }}&amp;fmt=ico" download>{% t 'export.ico' %}</a>
+    </p></li>
+      <li><a class="btn btn-secondary" href="{{ tile.similar_url }}">{% t 'tile.similar' %}</a></li>
+      <li><a class="btn btn-secondary" href="{{ shuffle_url }}">{% t 'edit.shuffle' %}</a></li>
+      <li><a class="btn btn-secondary" href="{{ back_url }}">{% t 'edit.back' %}</a></li>
+    </ul>
+  </div>
+
+  <div class="controls">
+    <fieldset class="card">
+      <legend>{% t 'edit.section.text' %}</legend>
+      <div class="field"><label for="e-name">{% t 'home.form.name.label' %}</label>
+        <input class="input" id="e-name" name="name" type="text" dir="auto" maxlength="40" autocomplete="off" value="{{ state.name }}" required></div>
+      <div class="field"><label for="e-slogan">{% t 'home.form.slogan.label' %}</label>
+        <input class="input" id="e-slogan" name="slogan" type="text" dir="auto" maxlength="60" autocomplete="off" value="{{ state.slogan }}"></div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>{% t 'edit.section.layout' %}</legend>
+      <div class="field"><label for="e-layout">{% t 'edit.layout' %}</label>
+        <select class="input" id="e-layout" name="layout">
+          {% for o in layouts %}<option value="{{ o.value }}"{% if o.selected %} selected{% endif %}{% if o.disabled %} disabled{% endif %}>{% t o.label_key %}</option>{% endfor %}
+        </select></div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>{% t 'edit.section.type' %}</legend>
+      <div class="field"><label for="e-family">{% t 'edit.family' %}</label>
+        <select class="input" id="e-family" name="family" dir="ltr">
+          {% for o in families %}<option value="{{ o.value }}"{% if o.selected %} selected{% endif %}>{{ o.label }}</option>{% endfor %}
+        </select></div>
+      <div class="field"><label for="e-weight">{% t 'edit.weight' %}</label>
+        <select class="input" id="e-weight" name="weight">
+          {% for o in weights %}<option value="{{ o.value }}"{% if o.selected %} selected{% endif %}>{{ o.value }}</option>{% endfor %}
+        </select></div>
+      <div class="field"><label for="e-case">{% t 'edit.case' %}</label>
+        <select class="input" id="e-case" name="case"{% if arabic %} disabled{% endif %}>
+          {% for o in cases %}<option value="{{ o.value }}"{% if o.selected %} selected{% endif %}>{% t o.label_key %}</option>{% endfor %}
+        </select></div>
+      <div class="field"><label for="e-tracking">{% t 'edit.tracking' %}</label>
+        <select class="input" id="e-tracking" name="tracking"{% if arabic %} disabled{% endif %}>
+          {% for o in trackings %}<option value="{{ o.value }}"{% if o.selected %} selected{% endif %}>{{ o.value }}</option>{% endfor %}
+        </select></div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>{% t 'edit.section.colors' %}</legend>
+      <div class="palette-grid" role="radiogroup" aria-label="{% t 'edit.palette' %}">
+        {% for o in palettes %}
+        <label class="pal">
+          <input type="radio" name="palette" value="{{ o.value }}"{% if o.selected %} checked{% endif %}>
+          <svg class="pal-sw" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><rect width="36" height="24" rx="5" fill="{{ o.bg }}"/><circle cx="12" cy="12" r="6" fill="{{ o.primary }}"/><circle cx="26" cy="12" r="4.5" fill="{{ o.accent }}"/></svg>
+          <span class="pal-name">{% if o.label_key %}{% t o.label_key %}{% else %}{{ o.label }}{% endif %}</span>
+        </label>
+        {% endfor %}
+      </div>
+      <h3>{% t 'edit.custom.title' %}</h3>
+      <p class="hint">{% t 'edit.custom.hint' %}</p>
+      <div class="color-grid">
+        {% for c in colors %}<label class="color-field"><span>{% t c.label_key %}</span><input type="color" name="{{ c.name }}" value="{{ c.value }}"></label>{% endfor %}
+      </div>
+      <div class="field"><label for="e-bg">{% t 'edit.bg' %}</label>
+        <select class="input" id="e-bg" name="bg">
+          {% for o in backgrounds %}<option value="{{ o.value }}"{% if o.selected %} selected{% endif %}{% if o.disabled %} disabled{% endif %}>{% t o.label_key %}</option>{% endfor %}
+        </select></div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>{% t 'edit.section.symbol' %}</legend>
+      {% if not needs_symbol %}<p class="hint">{% t 'edit.symbol.hint' %}</p>{% endif %}
+      <div class="field"><label for="e-symbol">{% t 'edit.symbol' %}</label>
+        <select class="input" id="e-symbol" name="symbol" dir="auto">
+          {% for group in symbol_groups %}{% if forloop.first %}{% for o in group.options %}<option value="{{ o.value }}"{% if o.selected %} selected{% endif %}>{% t o.label_key %}</option>{% endfor %}
+          {% else %}<optgroup label="{% t group.label_key %}">{% for o in group.options %}<option value="{{ o.value }}"{% if o.selected %} selected{% endif %}>{% if o.label_key %}{% t o.label_key %}{% else %}{{ o.label }}{% endif %}</option>{% endfor %}</optgroup>{% endif %}{% endfor %}
+        </select></div>
+      <div class="field"><label for="e-frame">{% t 'edit.frame' %}</label>
+        <select class="input" id="e-frame" name="frame">
+          {% for o in frames %}<option value="{{ o.value }}"{% if o.selected %} selected{% endif %}>{% t o.label_key %}</option>{% endfor %}
+        </select></div>
+      <div class="field"><label for="e-style">{% t 'edit.style' %}</label>
+        <select class="input" id="e-style" name="sstyle">
+          {% for o in styles %}<option value="{{ o.value }}"{% if o.selected %} selected{% endif %}>{% t o.label_key %}</option>{% endfor %}
+        </select></div>
+    </fieldset>
+
+    <div class="actions"><button class="btn btn-primary" type="submit">{% t 'edit.apply' %}</button></div>
+  </div>
+</form>
+{% endblock %}

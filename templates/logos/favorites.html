@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n_tags %}
+{% block title %}{% t 'favorites.title' %} · {% t 'app.name' %}{% endblock %}
+{% block content %}
+<section class="hero" aria-labelledby="fav-title">
+  <h1 id="fav-title">{% t 'favorites.title' %}</h1>
+  <p class="lead">{% t 'favorites.subtitle' %}</p>
+  {% if count %}
+  <form id="combine-form" class="combine-bar" method="get" action="{% url 'combine' %}" data-combine>
+    <button class="btn btn-primary" type="submit" data-combine-button disabled>{% t 'favorites.combine' %}</button>
+    <p class="hint" role="status"><span>{% t 'favorites.combine.hint' %}</span> · <span>{% t 'favorites.count' count=count %}</span></p>
+  </form>
+  {% endif %}
+</section>
+
+<section class="section" aria-labelledby="fav-title">
+  {% if tiles %}
+  <ul class="logo-grid" data-favorites-list>{% for tile in tiles %}{% include "partials/logo_tile.html" with select=True %}{% endfor %}</ul>
+  {% else %}
+  <div class="state"><h3>{% t 'favorites.empty.title' %}</h3><p>{% t 'favorites.empty.text' %}</p></div>
+  {% endif %}
+</section>
+{% endblock %}

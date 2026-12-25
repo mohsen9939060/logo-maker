@@ -66,12 +66,7 @@
     <p class="count" role="status">{% t 'results.count' count=tiles|length %}</p>
   </div>
   <ul class="logo-grid">
-    {% for tile in tiles %}
-    <li class="logo-tile">
-      <img src="{{ tile.src }}" alt="{% t tile.layout_key %} — {{ name }}" width="800" height="600" loading="lazy" decoding="async">
-      <p class="tile-meta"><span>{% t tile.layout_key %}</span><span dir="ltr">{{ tile.font_name }}{% if tile.symbol %} · {{ tile.symbol }}{% endif %}</span></p>
-    </li>
-    {% endfor %}
+    {% for tile in tiles %}{% include "partials/logo_tile.html" %}{% endfor %}
   </ul>
   {% if more_url %}<p class="more"><a class="btn btn-primary" href="{{ more_url }}">{% t 'results.more' %}</a></p>{% endif %}
   {% else %}

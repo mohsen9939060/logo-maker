@@ -28,7 +28,7 @@ if (-not (Test-Path $stamp) -or (Get-Content $stamp) -ne $current) {
 
 # 3) Run the requested command.
 switch ($Command) {
-  "run"   { & $py manage.py check; if (-not (Get-ChildItem assets\fonts -Recurse -Include *.ttf,*.otf -ErrorAction SilentlyContinue)) { Write-Host "[hint] no fonts yet: run .\scripts\run.ps1 fonts once, then reload the page" }; Write-Host "[run] open http://127.0.0.1:$Port (Ctrl+C to stop)"; & $py manage.py runserver "127.0.0.1:$Port" }
+  "run"   { & $py manage.py check; & $py manage.py migrate --noinput --verbosity 0; if (-not (Get-ChildItem assets\fonts -Recurse -Include *.ttf,*.otf -ErrorAction SilentlyContinue)) { Write-Host "[hint] no fonts yet: run .\scripts\run.ps1 fonts once, then reload the page" }; Write-Host "[run] open http://127.0.0.1:$Port (Ctrl+C to stop)"; & $py manage.py runserver "127.0.0.1:$Port" }
   "test"  { & $py manage.py test -v 2 }
   "check" { & $py manage.py check }
   "fonts" { & $py scripts\fetch_fonts.py }

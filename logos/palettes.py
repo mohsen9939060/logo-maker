@@ -3,6 +3,7 @@
 Rules (verified by tests): ink/secondary text >= 4.5:1 on the background(s),
 primary/accent shapes >= 3:1, on_primary text >= 4.5:1 on primary.
 """
+import re
 from dataclasses import dataclass
 
 
@@ -96,3 +97,73 @@ PALETTES = (
 )
 
 BY_KEY = {p.key: p for p in PALETTES}
+
+
+# ---------------------------------------------------------------- custom palettes
+CUSTOM_KEY = "custom"
+COLOR_ROLES = ("bg", "ink", "primary", "secondary", "accent")
+_HEX6 = re.compile(r"^[0-9a-f]{6}$")
+
+
+def rgb_to_hsl(r, g, b):
+    """RGB floats 0..1 to (h degrees, s percent, l percent)."""
+    hi, lo = max(r, g, b), min(r, g, b)
+    light = (hi + lo) / 2
+    if hi == lo:
+        return 0.0, 0.0, light * 100
+    delta = hi - lo
+    sat = delta / (1 - abs(2 * light - 1))
+    if hi == r:
+        hue = ((g - b) / delta) % 6
+    elif hi == g:
+        hue = (b - r) / delta + 2
+    else:
+        hue = (r - g) / delta + 4
+    return hue * 60, sat * 100, light * 100
+
+
+def from_hex(value):
+    """'#rrggbb' or 'rrggbb' to an (h, s, l) tuple; raises ValueError for anything else."""
+    value = (value or "").strip().lstrip("#").lower()
+    if not _HEX6.match(value):
+        raise ValueError("not a 6-digit hex color")
+    return rgb_to_hsl(*(int(value[i:i + 2], 16) / 255 for i in (0, 2, 4)))
+
+
+def parse_colors(colors):
+    """'bg-ink-primary-secondary-accent' (six hex digits each) to {role: hsl}."""
+    parts = (colors or "").lower().split("-")
+    if len(parts) != len(COLOR_ROLES):
+        raise ValueError("expected five colors")
+    return {role: from_hex(part) for role, part in zip(COLOR_ROLES, parts)}
+
+
+def colors_string(palette):
+    """The 'bg-ink-primary-secondary-accent' form of a palette's colors."""
+    return "-".join(palette.hex(role).lstrip("#") for role in COLOR_ROLES)
+
+
+def custom(colors):
+    """Palette built from five user colors; the text color on filled shapes is chosen automatically."""
+    c = parse_colors(colors)
+    on_primary = max(((0, 0, 100), (0, 0, 8)), key=lambda option: contrast(option, c["primary"]))
+    return Palette(CUSTOM_KEY, c["bg"], c["bg"], c["ink"], c["primary"], c["secondary"], c["accent"], on_primary)
+
+
+def resolve(key, colors=""):
+    """The Palette for a spec: a curated one by key, or the custom one from ``colors``."""
+    return custom(colors) if key == CUSTOM_KEY else BY_KEY[key]
+
+
+def contrast_warnings(palette):
+    """Names of readability problems (text on background, shapes on background)."""
+    problems = []
+    if contrast(palette.ink, palette.bg) < 4.5:
+        problems.append("ink")
+    if contrast(palette.secondary, palette.bg) < 4.5:
+        problems.append("secondary")
+    if contrast(palette.primary, palette.bg) < 3:
+        problems.append("primary")
+    if contrast(palette.accent, palette.bg) < 3:
+        problems.append("accent")
+    return problems

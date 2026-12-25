@@ -81,5 +81,58 @@
     });
   });
 
+  /* Stars: toggle a favorite on the server; the CSRF token is read from its cookie. */
+  function csrfToken() {
+    var match = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
+    return match ? decodeURIComponent(match[1]) : "";
+  }
+  [].slice.call(document.querySelectorAll("[data-star]")).forEach(function (star) {
+    star.addEventListener("click", function () {
+      if (star.disabled) { return; }
+      star.disabled = true;
+      fetch(star.getAttribute("data-url"), {
+        method: "POST", credentials: "same-origin",
+        headers: { "X-CSRFToken": csrfToken(), "Content-Type": "application/x-www-form-urlencoded" },
+        body: star.getAttribute("data-spec")
+      }).then(function (response) {
+        return response.json().then(function (data) { return { ok: response.ok, data: data }; });
+      }).then(function (result) {
+        if (!result.ok) { star.setAttribute("aria-invalid", "true"); return; }
+        star.removeAttribute("aria-invalid");
+        star.setAttribute("aria-pressed", String(result.data.starred));
+        var tile = star.closest(".logo-tile");
+        if (tile && !result.data.starred && star.closest("[data-favorites-list]")) { tile.remove(); syncPicks(); }
+      }).catch(function () { star.setAttribute("aria-invalid", "true"); })
+        .then(function () { star.disabled = false; });
+    });
+  });
+
+  /* Editor: apply a change as soon as a control changes (the Apply button still works without JS). */
+  [].slice.call(document.querySelectorAll("form[data-autosubmit]")).forEach(function (editorForm) {
+    var timer = null;
+    editorForm.addEventListener("change", function () {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        if (editorForm.requestSubmit) { editorForm.requestSubmit(); } else { editorForm.submit(); }
+      }, 200);
+    });
+  });
+
+  /* Favorites: exactly two logos can be picked for combining. */
+  var combineForm = document.querySelector("[data-combine]");
+  function syncPicks() {
+    if (!combineForm) { return; }
+    var picks = [].slice.call(document.querySelectorAll("[data-pick]"));
+    var chosen = picks.filter(function (box) { return box.checked; }).length;
+    combineForm.querySelector("[data-combine-button]").disabled = chosen !== 2;
+    picks.forEach(function (box) { box.disabled = chosen >= 2 && !box.checked; });
+  }
+  if (combineForm) {
+    document.addEventListener("change", function (event) {
+      if (event.target.matches && event.target.matches("[data-pick]")) { syncPicks(); }
+    });
+    syncPicks();
+  }
+
   markActive();
 })();

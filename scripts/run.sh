@@ -36,6 +36,7 @@ fi
 case "$CMD" in
   run)
     python manage.py check
+    python manage.py migrate --noinput --verbosity 0
     if ! find assets/fonts -type f \( -name '*.ttf' -o -name '*.otf' \) 2>/dev/null | grep -q .; then
       echo "[hint] no fonts yet: run ./scripts/run.sh fonts once, then reload the page"
     fi

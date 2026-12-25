@@ -156,7 +156,12 @@ def compose(scene, palette, bg_mode, title, canvas="tile"):
     """
     x0, y0, x1, y1 = scene.bbox
     w, h = max(x1 - x0, 1), max(y1 - y0, 1)
-    if canvas in ("tile", "strip"):
+    if isinstance(canvas, tuple):  # exact export size, logo centred
+        cw, ch = canvas
+        s = min(cw * 0.84 / w, ch * 0.84 / h)
+        tx = (cw - w * s) / 2 - x0 * s
+        ty = (ch - h * s) / 2 - y0 * s
+    elif canvas in ("tile", "strip"):
         cw, ch = (TILE_W, TILE_H) if canvas == "tile" else (STRIP_W, STRIP_H)
         inner_w, inner_h = (TILE_INNER_W, TILE_INNER_H) if canvas == "tile" else (STRIP_INNER_W, STRIP_INNER_H)
         s = min(inner_w / w, inner_h / h)
